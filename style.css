@@ -916,3 +916,207 @@ footer { background: linear-gradient(135deg, #4b1928, #35101c); color: #f0dfd9; 
 @media (prefers-reduced-motion: reduce) {
   .section::before, .section::after { animation: none !important; }
 }
+
+/* =====================================================
+   BERANDA / HERO — CALM MAROON BOTANICAL EDITION
+   Fokus hanya pada halaman utama dan countdown.
+   ===================================================== */
+.hero {
+  isolation: isolate;
+  min-height: min(94svh, 900px);
+  padding-top: clamp(76px, 10vh, 112px);
+  padding-bottom: clamp(88px, 12vh, 125px);
+  background:
+    radial-gradient(ellipse at 12% 18%, #a75f6b42 0, transparent 34%),
+    radial-gradient(ellipse at 88% 82%, #8e4b5a35 0, transparent 36%),
+    linear-gradient(135deg, #f6e9e5ee 0%, #f3e3dfdc 48%, #ead4d2ed 100%),
+    url("https://images.unsplash.com/photo-1519741497674-611481863552?w=1600") center/cover fixed;
+}
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border: 1px solid #a77c6755;
+  outline: 1px solid #fff9f455;
+  outline-offset: 5px;
+  pointer-events: none;
+  z-index: -1;
+}
+.hero::after {
+  content: "❧";
+  position: absolute;
+  left: auto;
+  right: 2.5%;
+  bottom: 5%;
+  color: #7a35464a;
+  font: clamp(78px, 12vw, 145px)/1 "Cormorant Garamond", serif;
+  opacity: .55;
+  transform: rotate(-28deg);
+  pointer-events: none;
+  z-index: -1;
+}
+.hero-content {
+  width: min(100%, 900px);
+  padding: clamp(30px, 5vw, 54px) clamp(18px, 4vw, 42px);
+  border: 1px solid #b78e8060;
+  background: linear-gradient(145deg, #fffaf5a8, #fff7f0a0);
+  box-shadow: 0 22px 65px #57233012, inset 0 0 0 6px #fffaf44a;
+  backdrop-filter: blur(3px);
+}
+.hero-content::before,
+.hero-content::after {
+  position: absolute;
+  z-index: -1;
+  color: #9a665c;
+  font-family: "Cormorant Garamond", serif;
+  line-height: 1;
+  pointer-events: none;
+}
+.hero-content::before {
+  content: "❀";
+  top: -35px;
+  left: -30px;
+  font-size: clamp(55px, 8vw, 88px);
+  opacity: .27;
+  animation: hero-flower-sway 9s ease-in-out infinite;
+}
+.hero-content::after {
+  content: "❧";
+  right: -24px;
+  top: 18%;
+  font-size: clamp(65px, 9vw, 105px);
+  opacity: .22;
+  transform: rotate(35deg);
+  animation: hero-flower-sway 11s ease-in-out infinite reverse;
+}
+.hero .eyebrow {
+  color: #89505a;
+  font-size: 9px;
+  letter-spacing: 4px;
+  font-weight: 500;
+}
+.hero .ornament {
+  margin: 17px 0 21px;
+  color: #a77d52;
+  font-size: 20px;
+  letter-spacing: 7px;
+  text-shadow: 0 2px 8px #a77d5220;
+}
+.hero h1 {
+  max-width: 850px;
+  margin: 20px auto 17px;
+  color: #642638;
+  font-size: clamp(43px, 7vw, 76px);
+  line-height: .98;
+  letter-spacing: -.7px;
+  text-shadow: 0 2px 0 #fff9f566;
+}
+.hero-subtitle {
+  margin-top: 10px;
+  color: #824653;
+  font-size: clamp(23px, 3.5vw, 31px);
+  font-weight: 500;
+}
+.hero .line {
+  width: 76px;
+  height: 1px;
+  margin: 24px auto 19px;
+  background: linear-gradient(90deg, transparent, #ad805d, transparent);
+}
+.hero .description {
+  max-width: 560px;
+  color: #806a69;
+  font-size: 11px;
+  line-height: 2;
+}
+.hero-date {
+  position: relative;
+  margin-top: 26px;
+  padding: 12px 25px;
+  border-top: 1px solid #b78e8066;
+  border-bottom: 1px solid #b78e8066;
+  color: #6c3040;
+  font-size: 9px;
+  font-weight: 500;
+  letter-spacing: 2.8px;
+}
+.countdown {
+  gap: 11px;
+  margin: 30px 0 4px;
+}
+.time-box {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: clamp(68px, 10vw, 82px);
+  min-height: 82px;
+  padding: 11px 6px;
+  border: 1px solid #c7a99b;
+  outline: 1px solid #fff9f480;
+  outline-offset: 3px;
+  background: linear-gradient(145deg, #fffaf6f2, #f8eee9f2);
+  box-shadow: 0 8px 22px #57233010;
+  transition: transform .35s ease, box-shadow .35s ease;
+}
+.time-box:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 13px 25px #5723301b;
+}
+.time-box strong {
+  color: #67283a;
+  font-size: 34px;
+  line-height: 1;
+}
+.time-box span {
+  margin-top: 7px;
+  color: #957b78;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+}
+@keyframes hero-flower-sway {
+  0%, 100% { translate: 0 0; rotate: -3deg; }
+  50% { translate: 0 -7px; rotate: 3deg; }
+}
+@media (max-width: 600px) {
+  .hero {
+    min-height: 88svh;
+    padding: 76px 13px 100px;
+    background-attachment: scroll;
+  }
+  .hero::before { inset: 11px; outline-offset: 3px; }
+  .hero::after { right: -3%; bottom: 4%; font-size: 76px; }
+  .hero-content {
+    width: 100%;
+    padding: 31px 14px 27px;
+    border-color: #b78e8055;
+  }
+  .hero-content::before { top: -22px; left: -13px; font-size: 54px; }
+  .hero-content::after { right: -11px; top: 16%; font-size: 62px; }
+  .hero .eyebrow { font-size: 8px; letter-spacing: 2.8px; }
+  .hero .ornament { margin: 13px 0 17px; font-size: 18px; }
+  .hero h1 {
+    margin: 17px auto 13px;
+    font-size: clamp(37px, 9.2vw, 52px);
+    line-height: 1.02;
+    letter-spacing: -.4px;
+  }
+  .hero-subtitle { font-size: clamp(21px, 5.5vw, 26px); }
+  .hero .line { margin: 19px auto 15px; }
+  .hero .description { max-width: 330px; font-size: 9px; line-height: 1.9; }
+  .hero-date { margin-top: 20px; padding: 10px 8px; font-size: 8px; letter-spacing: 1.8px; }
+  .countdown { gap: 8px; margin: 24px 0 0; }
+  .time-box { width: clamp(58px, 18vw, 70px); min-height: 72px; padding: 9px 3px; }
+  .time-box strong { font-size: 29px; }
+  .time-box span { font-size: 7px; letter-spacing: 1px; }
+}
+@media (max-width: 360px) {
+  .hero { padding-right: 10px; padding-left: 10px; }
+  .hero-content { padding-right: 10px; padding-left: 10px; }
+  .hero h1 { font-size: 35px; }
+  .countdown { gap: 6px; }
+  .time-box { width: 57px; min-height: 68px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-content::before, .hero-content::after { animation: none !important; }
+}
