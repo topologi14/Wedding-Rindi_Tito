@@ -214,6 +214,25 @@ main {
   }
 }
 
+
+/* ===== RSVP & BUKU TAMU DIGITAL ===== */
+.attendance-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.attendance-option{position:relative}
+.attendance-option input{position:absolute;opacity:0;pointer-events:none}
+.attendance-option label{display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px;border:1px solid var(--gold2);background:#fff;color:var(--muted);cursor:pointer;text-align:center;font-size:10px;transition:.25s}
+.attendance-option input:checked+label{background:var(--gold);border-color:var(--gold);color:#fff}
+.attendance-option input:focus-visible+label{outline:2px solid var(--dark);outline-offset:3px}
+.guestbook{max-width:450px;margin:34px auto 0;text-align:left}
+.guestbook-heading{text-align:center;font:500 34px/1.1 "Cormorant Garamond",serif;color:#80643f;margin-bottom:18px}
+.guestbook-list{display:grid;gap:12px}
+.guestbook-item{padding:17px 18px;background:#fffdf8;border:1px solid var(--gold2)}
+.guestbook-item-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.guestbook-item strong{font-size:11px;color:#80643f}
+.guestbook-item small{font-size:9px;color:var(--muted)}
+.guestbook-item p{margin-top:8px;font-size:11px;line-height:1.8;color:var(--dark);overflow-wrap:anywhere;white-space:pre-wrap}
+.guestbook-empty{text-align:center;padding:20px;color:var(--muted);font-size:10px}
+.rsvp-form .submit-button:disabled{opacity:.65;cursor:wait}
+
 </style>
 </head>
 <body>
@@ -316,13 +335,19 @@ main {
 <section class="section rsvp-section" id="rsvp"><div class="container">
  <div class="eyebrow reveal">Info Datang Pesta</div><h2 class="section-title reveal">Konfirmasi Kehadiran</h2><p class="description reveal">Mintak Rela konfirmasi kehadiran Bah Menyadik melalui formulir berikut.</p>
  <form class="rsvp-form reveal" id="rsvpForm">
-  <div class="field"><label for="guestName">Nama lengkap</label><input id="guestName" name="nama" type="text" placeholder="Masukkan nama Anda" required></div>
-  <div class="field"><label for="attendance">Info kehadiran</label><select id="attendance" name="kehadiran" required><option value="">Pilih konfirmasi</option><option value="Hadir">Insyaallah hadir</option><option value="Tidak hadir">Mohon maaf, tidak dapat hadir</option></select></div>
-  <div class="field"><label for="guestCount">Jumlah tamu</label><select id="guestCount" name="jumlah"><option>1 orang</option><option>2 orang</option><option>3 orang</option><option>4 orang</option></select></div>
-  <div class="field"><label for="message">Ucapan dan doa</label><textarea id="message" name="pesan" rows="4" placeholder="Tuliskan ucapan dan doa..."></textarea></div>
+  <div class="field"><label for="guestName">Nama lengkap</label><input id="guestName" name="nama" type="text" placeholder="Masukkan nama Anda" maxlength="100" required></div>
+  <div class="field"><label>Info kehadiran</label>
+   <div class="attendance-options">
+    <div class="attendance-option"><input id="attendYes" type="radio" name="kehadiran" value="Hadir" required><label for="attendYes">Insyaallah Hadir</label></div>
+    <div class="attendance-option"><input id="attendNo" type="radio" name="kehadiran" value="Tidak hadir" required><label for="attendNo">Tidak Hadir</label></div>
+   </div>
+  </div>
+  <div class="field" id="guestCountField"><label for="guestCount">Jumlah tamu</label><select id="guestCount" name="jumlah"><option>1 orang</option><option>2 orang</option><option>3 orang</option><option>4 orang</option></select></div>
+  <div class="field"><label for="message">Ucapan dan doa</label><textarea id="message" name="pesan" rows="4" maxlength="1000" placeholder="Tuliskan ucapan dan doa..."></textarea></div>
   <button class="submit-button" type="submit">KIRIM KONFIRMASI</button>
-  <p id="rsvpNotice" style="font-size:10px;color:var(--muted);margin-top:12px;text-align:center">Formulir ini akan membuka WhatsApp untuk mengirim konfirmasi.</p>
+  <p id="rsvpNotice" style="font-size:10px;color:var(--muted);margin-top:12px;text-align:center">Konfirmasi dan ucapan Anda akan dibagikan di buku tamu undangan.</p>
  </form>
+ <div class="guestbook reveal" id="guestbook"><h3 class="guestbook-heading">Ucapan dan Doa</h3><div class="guestbook-list" id="guestbookList"><p class="guestbook-empty">Memuat ucapan...</p></div></div>
 </div></section>
 
 <section class="section gift-section" id="hadiah"><div class="container">
@@ -519,23 +544,107 @@ $("copyAccount").addEventListener("click", async () => {
   setTimeout(() => $("copyAccount").textContent = "SALIN NOMOR REKENING",2500);
 });
 
-$("rsvpForm").addEventListener("submit", e => {
+// ===== GOOGLE SHEETS: RSVP & BUKU TAMU DIGITAL =====
+const RSVP_API = "https://script.google.com/macros/s/AKfycby-oO06HplYc6M94K9TJRyvv4JkURnk4ztvyiGgfT3Wp4oxvq_GK4MxNgBI2h6pODtn/exec";
+
+// Jumlah tamu hanya diperlukan jika memilih hadir.
+document.querySelectorAll('input[name="kehadiran"]').forEach(input => {
+  input.addEventListener("change", () => {
+    $("guestCountField").style.display = input.value === "Hadir" && input.checked ? "block" : "none";
+  });
+});
+
+// Ambil ucapan publik dari Google Sheets menggunakan JSONP.
+function loadGuestbook() {
+  const list = $("guestbookList");
+  if (!list) return;
+  const callbackName = "weddingGuestbookCallback";
+  window[callbackName] = function(data) {
+    list.replaceChildren();
+    if (!Array.isArray(data) || data.length === 0) {
+      const empty = document.createElement("p");
+      empty.className = "guestbook-empty";
+      empty.textContent = "Belum ada ucapan. Jadilah yang pertama memberikan doa.";
+      list.appendChild(empty);
+      delete window[callbackName];
+      return;
+    }
+    data.forEach(item => {
+      const card = document.createElement("article");
+      card.className = "guestbook-item";
+      const head = document.createElement("div");
+      head.className = "guestbook-item-head";
+      const name = document.createElement("strong");
+      name.textContent = item.nama || "Tamu undangan";
+      const date = document.createElement("small");
+      date.textContent = item.waktu || "";
+      head.append(name, date);
+      card.appendChild(head);
+      if (item.ucapan) {
+        const message = document.createElement("p");
+        message.textContent = item.ucapan;
+        card.appendChild(message);
+      }
+      list.appendChild(card);
+    });
+    delete window[callbackName];
+  };
+  const previous = $("guestbookScript");
+  if (previous) previous.remove();
+  const script = document.createElement("script");
+  script.id = "guestbookScript";
+  script.src = RSVP_API + "?callback=" + callbackName + "&_=" + Date.now();
+  script.onerror = () => {
+    list.innerHTML = '<p class="guestbook-empty">Ucapan belum dapat dimuat. Silakan muat ulang halaman.</p>';
+    delete window[callbackName];
+  };
+  document.body.appendChild(script);
+}
+
+$("rsvpForm").addEventListener("submit", async e => {
   e.preventDefault();
-  const data = new FormData(e.currentTarget);
-  const message = [
-    "Konfirmasi Kehadiran Undangan",
-    "Nama: " + data.get("nama"),
-    "Kehadiran: " + data.get("kehadiran"),
-    "Jumlah: " + data.get("jumlah"),
-    "Ucapan: " + (data.get("pesan") || "-")
-  ].join("\n");
-  const whatsappNumber = normalizeWhatsApp(WEDDING_DATA.whatsapp);
-  if (!whatsappNumber) {
-    $("rsvpNotice").textContent = "Pemilik undangan belum mengatur nomor WhatsApp. Silakan hubungi keluarga mempelai.";
+  const form = e.currentTarget;
+  const data = new FormData(form);
+  const nama = String(data.get("nama") || "").trim();
+  const kehadiran = String(data.get("kehadiran") || "");
+  const jumlah = kehadiran === "Hadir" ? String(data.get("jumlah") || "1 orang") : "0 orang";
+  const ucapan = String(data.get("pesan") || "").trim();
+  if (!nama || !kehadiran) {
+    $("rsvpNotice").textContent = "Mohon lengkapi nama dan pilihan kehadiran.";
     return;
   }
-  window.open("https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message),"_blank","noopener");
+  const button = form.querySelector(".submit-button");
+  button.disabled = true;
+  button.textContent = "MENGIRIM...";
+  const params = new URLSearchParams({ nama, kehadiran, jumlah, ucapan });
+  try {
+    // Apps Script menerima POST form-urlencoded. no-cors tidak mengembalikan
+    // status server ke browser; daftar ucapan dimuat ulang setelah pengiriman.
+    await fetch(RSVP_API, { method: "POST", mode: "no-cors", body: params });
+    $("rsvpNotice").textContent = "Konfirmasi dikirim. Terima kasih atas ucapan dan doa Anda.";
+    const whatsappNumber = normalizeWhatsApp(WEDDING_DATA.whatsapp);
+    if (whatsappNumber) {
+      const waMessage = [
+        "Konfirmasi Kehadiran Undangan",
+        "Nama: " + nama,
+        "Kehadiran: " + kehadiran,
+        "Jumlah: " + jumlah,
+        "Ucapan: " + (ucapan || "-")
+      ].join("\n");
+      window.open("https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(waMessage), "_blank", "noopener");
+    }
+    form.reset();
+    $("guestCountField").style.display = "block";
+    setTimeout(loadGuestbook, 1800);
+  } catch (error) {
+    $("rsvpNotice").textContent = "Pengiriman gagal. Silakan coba kembali.";
+  } finally {
+    button.disabled = false;
+    button.textContent = "KIRIM KONFIRMASI";
+  }
 });
+
+loadGuestbook();
 
 let audio = null;
 $("musicButton").addEventListener("click", async () => {
