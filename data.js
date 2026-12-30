@@ -34,8 +34,8 @@ window.WEDDING_DATA = {
   mapUrl: "https://maps.google.com/?cid=14581232940751351919&entry=gps&g_st=ac",
 
   // FOTO PROFIL MEMPELAI
-bridePhoto: "Wanita.png",
-groomPhoto: "Pria.png",
+  bridePhoto: "Wanita.png",
+  groomPhoto: "Pria.png",
 
   // ==========================================
   // FOTO
