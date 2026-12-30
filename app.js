@@ -1,7 +1,5 @@
 const WEDDING_DATA = window.WEDDING_DATA || {};
 
-rsvpApi: "https://script.google.com/macros/s/AKfycby-oO06HplYc6M94K9TJRyvv4JkURnk4ztvyiGgfT3Wp4oxvq_GK4MxNgBI2h6pODtn/exec",
-
 const $ = id => document.getElementById(id);
 const coupleNames = `${WEDDING_DATA.brideShort || WEDDING_DATA.brideName || "Mempelai Wanita"} & ${WEDDING_DATA.groomShort || WEDDING_DATA.groomName || "Mempelai Pria"}`;
 
