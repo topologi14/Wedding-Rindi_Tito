@@ -1120,3 +1120,614 @@ footer { background: linear-gradient(135deg, #4b1928, #35101c); color: #f0dfd9; 
 @media (prefers-reduced-motion: reduce) {
   .hero-content::before, .hero-content::after { animation: none !important; }
 }
+
+
+/* =====================================================
+   ROMANTIC MAROON GARDEN — PEMBARUAN SELURUH HALAMAN
+   Ornamen floral, tekstur lembut, dan animasi responsif.
+   Tidak mengubah struktur HTML maupun fungsi JavaScript.
+   ===================================================== */
+:root {
+  --maroon: #682536;
+  --maroon-deep: #421622;
+  --maroon-soft: #89505d;
+  --rose: #b98683;
+  --rose-pale: #f1e1dc;
+  --ivory: #fffaf5;
+  --gold: #a77b4d;
+  --gold-light: #d7bd98;
+  --ink: #512b34;
+  --muted: #846f70;
+}
+
+body {
+  background: #f5eae6;
+  color: var(--ink);
+}
+
+/* Latar tiap bagian dibuat lebih berlapis, tetapi tetap ringan. */
+.section {
+  position: relative;
+  isolation: isolate;
+  background-image:
+    radial-gradient(ellipse at 0% 0%, #b77f7820, transparent 34%),
+    radial-gradient(ellipse at 100% 100%, #9b5b6820, transparent 32%);
+}
+.section::before {
+  content: "❀";
+  top: 13px;
+  right: 2.2%;
+  color: #8d4b5b;
+  opacity: .16;
+  font-size: clamp(72px, 10vw, 118px);
+  animation: garden-bloom 13s ease-in-out infinite;
+}
+.section::after {
+  content: "❧";
+  bottom: 7px;
+  left: 2%;
+  color: #a77b4d;
+  opacity: .19;
+  font-size: clamp(78px, 11vw, 126px);
+  animation: garden-leaf 15s ease-in-out infinite;
+}
+
+@keyframes garden-bloom {
+  0%, 100% { transform: rotate(-8deg) translateY(0) scale(.96); }
+  50% { transform: rotate(5deg) translateY(-9px) scale(1.04); }
+}
+@keyframes garden-leaf {
+  0%, 100% { transform: rotate(-12deg) translateY(0); }
+  50% { transform: rotate(1deg) translateY(-8px); }
+}
+@keyframes soft-glow {
+  0%, 100% { box-shadow: 0 12px 32px #4d1b2910, 0 0 0 1px #c8a77b22; }
+  50% { box-shadow: 0 17px 40px #4d1b2920, 0 0 0 4px #c8a77b18; }
+}
+@keyframes petal-fall {
+  0% { transform: translate3d(0,-8px,0) rotate(0deg); opacity: 0; }
+  15% { opacity: .5; }
+  85% { opacity: .35; }
+  100% { transform: translate3d(10px,18px,0) rotate(24deg); opacity: 0; }
+}
+@keyframes card-arrive {
+  from { opacity: 0; transform: translateY(22px) scale(.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* Judul dan tipografi lebih kaya kontras. */
+.eyebrow {
+  color: #89505d;
+  font-weight: 500;
+  letter-spacing: 3.4px;
+}
+.section-title,
+.person h3,
+.event-card h3,
+.map-card h3,
+.gift-card h3,
+.guestbook-heading,
+.thanks-title {
+  color: var(--maroon);
+  text-shadow: 0 1px 0 #fff9f5;
+}
+.description,
+.person p,
+.event-card p,
+.map-card p,
+.gift-card p,
+.field label { color: #806b6d; }
+.line {
+  background: linear-gradient(90deg, transparent, #b58a65 24%, #d9bda0 50%, #b58a65 76%, transparent);
+}
+
+/* Profil: foto menjadi fokus, tanpa garis putih di dalam foto. */
+.profile {
+  background: linear-gradient(145deg, #fffaf6 0%, #f8eeea 55%, #fffaf6 100%);
+}
+.profile .person {
+  position: relative;
+  padding: 12px 8px 16px;
+}
+.profile .person::after {
+  content: "❀";
+  position: absolute;
+  top: -14px;
+  right: 4px;
+  color: #ad8060;
+  opacity: .48;
+  font: 24px "Cormorant Garamond", serif;
+  pointer-events: none;
+  animation: garden-bloom 10s ease-in-out infinite;
+}
+.profile .person-frame {
+  width: min(100%, 198px);
+  padding: 7px;
+  border: 1px solid #b88b69;
+  background: linear-gradient(145deg, #f4e7df, #fffaf5);
+  box-shadow: 0 13px 30px #4b1b2a20, inset 0 0 0 3px #fff9f2;
+  transition: transform .55s cubic-bezier(.2,.7,.2,1), box-shadow .55s ease;
+}
+.profile .person-frame::after { display: none; }
+.profile .person-frame img { object-position: center 34%; }
+.profile .person:hover .person-frame {
+  transform: translateY(-6px) rotate(-.7deg);
+  box-shadow: 0 20px 38px #4b1b2a2a, inset 0 0 0 3px #fff9f2;
+}
+.profile .person h3 {
+  margin-top: 5px;
+  font-size: clamp(22px, 3vw, 29px);
+  letter-spacing: .2px;
+}
+.profile .person p { max-width: 245px; margin: 0 auto; }
+.profile .couple-and {
+  color: #a77b4d;
+  text-shadow: 0 3px 12px #a77b4d30;
+  animation: gentle-pulse 4s ease-in-out infinite;
+}
+@keyframes gentle-pulse { 50% { transform: scale(1.09); opacity: .8; } }
+
+/* Kutipan: seperti kartu surat dengan aksen kelopak. */
+.quotes {
+  background: linear-gradient(145deg, #ead7d3 0%, #f7eae5 45%, #fffaf6 100%);
+}
+.quote-card {
+  position: relative;
+  overflow: hidden;
+  max-width: 590px;
+  padding: clamp(34px, 5vw, 52px) clamp(24px, 5vw, 48px);
+  border: 1px solid #cba990;
+  outline: 1px solid #d9c0a4;
+  outline-offset: 5px;
+  border-radius: 2px 24px 2px 24px;
+  background: linear-gradient(145deg, #fffaf6, #f7ebe5);
+  box-shadow: 0 18px 45px #4d1b2915;
+}
+.quote-card::after {
+  content: "❀";
+  position: absolute;
+  right: 15px;
+  bottom: -24px;
+  color: #9a5966;
+  opacity: .13;
+  font: 100px/1 "Cormorant Garamond", serif;
+  pointer-events: none;
+}
+.quote-mark { color: #a77b4d; opacity: .8; }
+.quote-text { color: #642b3b; font-size: clamp(23px, 3vw, 29px); }
+
+/* Acara: kartu bertingkat dengan bunga kecil di sudut. */
+section#acara {
+  background: linear-gradient(135deg, #f8efeb, #f0e0dc 55%, #fff9f5);
+}
+.event-card {
+  position: relative;
+  overflow: hidden;
+  padding: 38px 22px 34px;
+  border: 1px solid #c9a58c;
+  border-radius: 2px 22px 2px 22px;
+  background: linear-gradient(150deg, #fffaf6, #f7ece7);
+  box-shadow: 0 12px 30px #4d1b2910;
+}
+.event-card::before {
+  inset: 8px;
+  border: 1px solid #d7bda4;
+}
+.event-card::after {
+  content: "❀";
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  color: #a77b4d;
+  opacity: .55;
+  font: 23px "Cormorant Garamond", serif;
+}
+.event-icon {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 15px;
+  border: 1px solid #d4b897;
+  border-radius: 50%;
+  background: #f7eae3;
+  color: var(--maroon);
+  box-shadow: 0 5px 15px #4d1b2910;
+}
+.event-card h3 { font-size: 35px; }
+.event-card:hover { transform: translateY(-7px); }
+
+/* Galeri: bingkai foto seperti cetakan foto klasik. */
+.gallery-section {
+  background: linear-gradient(145deg, #ead8d4, #f6eae6 52%, #fff9f5);
+}
+.gallery {
+  gap: 13px;
+  max-width: 650px;
+  margin-top: 38px;
+}
+.gallery-item {
+  padding: 5px;
+  border: 1px solid #c7a184;
+  outline: 1px solid #fffaf5;
+  outline-offset: -8px;
+  background: linear-gradient(145deg, #fffaf5, #ead8d1);
+  box-shadow: 0 12px 28px #4d1b291c;
+  transition: transform .5s ease, box-shadow .5s ease;
+}
+.gallery-item::after {
+  content: "✿";
+  position: absolute;
+  right: 10px;
+  bottom: 4px;
+  color: #fff5e9;
+  opacity: .82;
+  font: 24px "Cormorant Garamond", serif;
+  text-shadow: 0 1px 7px #42162288;
+  pointer-events: none;
+}
+.gallery-item:hover {
+  transform: translateY(-5px) rotate(-.4deg);
+  box-shadow: 0 18px 36px #4d1b2928;
+}
+.gallery-item img { filter: saturate(.92) contrast(1.02); }
+
+/* Lokasi: peta menjadi bagian dari kartu undangan, tanpa menutupi peta. */
+.map-section {
+  background: linear-gradient(145deg, #fffaf6, #f1e1dc 62%, #fffaf6);
+}
+.map-card {
+  position: relative;
+  overflow: hidden;
+  max-width: 570px;
+  padding: 38px clamp(17px, 4vw, 34px);
+  border: 1px solid #c8a48b;
+  outline: 1px solid #e2c9b4;
+  outline-offset: 5px;
+  border-radius: 2px 24px 2px 24px;
+  background: linear-gradient(145deg, #fffaf6, #f7ece7);
+  box-shadow: 0 17px 40px #4d1b2915;
+}
+.map-card::before {
+  content: "❧";
+  position: absolute;
+  left: -6px;
+  top: 5px;
+  color: #9c5e66;
+  opacity: .25;
+  font: 68px/1 "Cormorant Garamond", serif;
+  transform: rotate(-35deg);
+  pointer-events: none;
+}
+.map-icon {
+  width: 54px;
+  height: 54px;
+  margin: 0 auto 14px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d2b38f;
+  border-radius: 50%;
+  background: #f5e8e1;
+  color: var(--maroon);
+}
+.map-card h3 { font-size: clamp(28px, 4vw, 36px); }
+.map-frame {
+  position: relative;
+  z-index: 1;
+  border: 5px solid #fffaf6;
+  outline: 1px solid #c8a48b;
+  box-shadow: 0 10px 25px #4d1b2918;
+}
+.map-card .gold-button { margin-top: 3px; }
+
+/* RSVP: formulir seperti kartu stationery, status tetap terbaca. */
+.rsvp-section {
+  background: linear-gradient(145deg, #ead7d3 0%, #f2e4df 50%, #f8efeb 100%);
+}
+.rsvp-form {
+  position: relative;
+  overflow: hidden;
+  max-width: 490px;
+  padding: clamp(24px, 4vw, 36px);
+  border: 1px solid #c8a48b;
+  outline: 1px solid #fffaf5;
+  outline-offset: 4px;
+  border-radius: 2px 22px 2px 22px;
+  background: linear-gradient(145deg, #fffaf6, #f8eee9);
+  box-shadow: 0 18px 42px #4d1b2918;
+}
+.rsvp-form::after {
+  content: "❀";
+  position: absolute;
+  top: -13px;
+  right: 10px;
+  color: #a77b4d;
+  opacity: .17;
+  font: 82px/1 "Cormorant Garamond", serif;
+  pointer-events: none;
+}
+.rsvp-form .field { position: relative; z-index: 1; }
+.field label { color: #704d55; font-weight: 500; }
+.field input,
+.field select,
+.field textarea {
+  border: 1px solid #cdb5aa;
+  border-radius: 0;
+  background: #fffdfb;
+  color: #512b34;
+  transition: border-color .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: #874453;
+  background: #fffaf7;
+  box-shadow: 0 0 0 3px #87445318;
+}
+.attendance-option label {
+  min-height: 48px;
+  border-color: #cdb5aa;
+  background: #fffdfb;
+  color: #765a60;
+  transition: color .25s ease, background .25s ease, border-color .25s ease, transform .25s ease;
+}
+.attendance-option label:hover { transform: translateY(-2px); }
+.attendance-option input:checked + label {
+  border-color: #682536;
+  background: linear-gradient(135deg, #783448, #4d1c2b);
+  color: #fffaf6;
+  box-shadow: 0 6px 15px #4d1b2925;
+}
+.submit-button,
+.copy-button,
+.gold-button {
+  border: 1px solid #a77b4d;
+  background: linear-gradient(135deg, #7b3548, #4d1c2b);
+  color: #fffaf6;
+  box-shadow: 0 7px 18px #4d1b2920;
+  transition: transform .3s ease, box-shadow .3s ease, filter .3s ease;
+}
+.submit-button:hover,
+.copy-button:hover,
+.gold-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.08);
+  box-shadow: 0 11px 24px #4d1b2930;
+}
+.rsvp-form .submit-button:active,
+.copy-button:active,
+.gold-button:active { transform: translateY(0) scale(.99); }
+
+/* Buku tamu: setiap ucapan masuk dengan animasi ringan. */
+.guestbook { max-width: 490px; }
+.guestbook-heading {
+  position: relative;
+  padding-bottom: 13px;
+  font-size: clamp(31px, 4vw, 38px);
+}
+.guestbook-heading::after {
+  content: "❧ ❀ ❧";
+  display: block;
+  margin-top: 7px;
+  color: #a77b4d;
+  font: 17px "Cormorant Garamond", serif;
+  letter-spacing: 4px;
+}
+.guestbook-item {
+  position: relative;
+  overflow: hidden;
+  padding: 19px 20px 18px 23px;
+  border: 1px solid #d1b5a7;
+  border-left: 3px solid #7b3548;
+  border-radius: 0 15px 0 15px;
+  background: linear-gradient(145deg, #fffaf6, #f8eee9);
+  box-shadow: 0 7px 18px #4d1b290d;
+  animation: card-arrive .55s ease both;
+}
+.guestbook-item::after {
+  content: "✿";
+  position: absolute;
+  right: 12px;
+  bottom: -11px;
+  color: #a77b4d;
+  opacity: .18;
+  font: 48px/1 "Cormorant Garamond", serif;
+  pointer-events: none;
+}
+.guestbook-item strong { color: #682536; }
+.guestbook-item p { color: #60434a; }
+.guestbook-empty {
+  padding: 23px;
+  border: 1px dashed #c9a58c;
+  background: #fffaf680;
+  color: #846f70;
+}
+
+/* Hadiah: aksen pita dan kartu rekening yang lebih eksklusif. */
+.gift-section {
+  background: linear-gradient(145deg, #f3e5e0, #fffaf6 60%, #ead8d3);
+}
+.gift-card {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #c8a48b;
+  border-radius: 2px 22px 2px 22px;
+  background: linear-gradient(145deg, #fffaf6, #f5e8e2);
+  box-shadow: 0 17px 38px #4d1b2918;
+}
+.gift-card::before {
+  content: "❀";
+  position: absolute;
+  right: 11px;
+  top: 4px;
+  color: #a77b4d;
+  opacity: .35;
+  font: 34px "Cormorant Garamond", serif;
+}
+.gift-symbol {
+  width: 58px;
+  height: 58px;
+  margin: 0 auto 14px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #d2b38f;
+  border-radius: 50%;
+  background: #f4e5df;
+  color: #702d3b;
+}
+.account-number {
+  display: inline-block;
+  padding: 8px 14px;
+  border-top: 1px solid #d9bfa8;
+  border-bottom: 1px solid #d9bfa8;
+  color: #682536;
+  letter-spacing: 2.5px;
+}
+
+/* Penutup: lebih teatrikal, dengan bunga besar sebagai latar. */
+.thanks-section {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(90px, 12vw, 135px) 20px;
+  background:
+    radial-gradient(ellipse at 8% 20%, #b77f7827, transparent 28%),
+    radial-gradient(ellipse at 92% 80%, #8f4b5b20, transparent 30%),
+    linear-gradient(145deg, #fffaf6, #f0dfda 55%, #fff8f3);
+}
+.thanks-section::before {
+  content: "❀";
+  top: 4%;
+  right: 5%;
+  color: #8c4354;
+  opacity: .16;
+  font-size: clamp(100px, 17vw, 190px);
+}
+.thanks-section::after {
+  content: "❧";
+  bottom: 1%;
+  left: 3%;
+  color: #a77b4d;
+  opacity: .22;
+  font-size: clamp(100px, 17vw, 180px);
+}
+.thanks-title {
+  position: relative;
+  margin: 27px 0;
+  font-size: clamp(54px, 8vw, 76px);
+  color: #642638;
+  text-shadow: 0 2px 0 #fff9f6;
+}
+.thanks-section .description { max-width: 560px; color: #795f64; }
+.thanks-section #closingNames {
+  display: inline-block;
+  margin-top: 10px;
+  padding: 8px 15px;
+  border-top: 1px solid #c8a48b;
+  border-bottom: 1px solid #c8a48b;
+  color: #642638 !important;
+  font: 600 clamp(25px, 4vw, 36px) "Cormorant Garamond", serif !important;
+}
+footer {
+  position: relative;
+  overflow: hidden;
+  padding: 34px 18px 48px;
+  border-top: 1px solid #b58a6544;
+  background: linear-gradient(120deg, #4a1827, #702d3b 52%, #421622);
+  color: #f3e5df;
+}
+footer::before {
+  content: "❀";
+  position: absolute;
+  top: -22px;
+  left: 5%;
+  color: #e0c19b;
+  opacity: .2;
+  font: 76px "Cormorant Garamond", serif;
+}
+footer::after {
+  content: "❧";
+  position: absolute;
+  right: 5%;
+  bottom: -25px;
+  color: #e0c19b;
+  opacity: .2;
+  font: 82px "Cormorant Garamond", serif;
+}
+
+/* Navigasi bawah: kaca susu dengan tombol aktif maroon. */
+.bottom-nav {
+  border: 1px solid #c8a48b;
+  background: #fffaf5ed;
+  box-shadow: 0 12px 32px #42162220, inset 0 1px 0 #fff;
+  backdrop-filter: blur(18px);
+}
+.bottom-nav button {
+  color: #96777a;
+  transition: background .3s ease, color .3s ease, transform .3s ease;
+}
+.bottom-nav button.active {
+  background: linear-gradient(145deg, #874254, #5b2032);
+  color: #fffaf6;
+  box-shadow: 0 5px 14px #4d1b2935;
+}
+.bottom-nav button.active svg { filter: drop-shadow(0 1px 2px #fff4); }
+.bottom-nav button:hover { transform: translateY(-2px); }
+.control-button {
+  border-color: #c8a48b;
+  background: #fffaf5ed;
+  color: #682536;
+}
+
+/* Animasi masuk untuk kartu, galeri, dan elemen yang sudah memakai .reveal. */
+.reveal {
+  transition: opacity .95s ease, transform .95s cubic-bezier(.2,.72,.2,1), filter .95s ease;
+  filter: blur(2px);
+}
+.reveal.visible { filter: blur(0); }
+.event-card.reveal,
+.gallery-item.reveal,
+.gift-card.reveal,
+.map-card.reveal,
+.rsvp-form.reveal,
+.quote-card.reveal { transition-delay: .06s; }
+
+@media (max-width: 600px) {
+  .section::before { top: 5px; right: -8px; font-size: 68px; opacity: .13; }
+  .section::after { bottom: 0; left: -9px; font-size: 76px; opacity: .15; }
+  .profile .person { padding: 8px 2px 13px; }
+  .profile .person::after { right: -1px; top: -9px; font-size: 19px; }
+  .profile .person-frame { max-width: 145px; padding: 5px; }
+  .profile .person h3 { font-size: clamp(17px, 4.1vw, 22px); }
+  .profile .person p { font-size: 9px; }
+  .event-list { gap: 13px; }
+  .event-card { padding: 30px 16px 27px; }
+  .gallery { gap: 9px; }
+  .gallery-item { padding: 4px; }
+  .map-card { padding: 29px 15px; }
+  .map-frame { height: 245px; }
+  .rsvp-form { padding: 23px 17px; }
+  .guestbook-item { padding: 16px 15px 15px 18px; }
+  .gift-card { padding: 28px 17px; }
+  .thanks-section { padding: 82px 17px 94px; }
+  .thanks-title { font-size: 49px; }
+  .thanks-section #closingNames { font-size: 26px !important; }
+  footer { padding-bottom: 56px; }
+}
+
+@media (max-width: 360px) {
+  .profile .couple { grid-template-columns: minmax(0,1fr) 24px minmax(0,1fr); gap: 4px; }
+  .profile .person-frame { max-width: 128px; }
+  .profile .person h3 { font-size: 16px; }
+  .profile .person p { font-size: 8px; }
+  .attendance-options { gap: 7px; }
+  .attendance-option label { padding: 8px 5px; font-size: 9px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section::before,
+  .section::after,
+  .profile .person::after,
+  .profile .couple-and,
+  .reveal,
+  .guestbook-item,
+  footer::before,
+  footer::after { animation: none !important; transition: none !important; filter: none !important; }
+}
