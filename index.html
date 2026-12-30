@@ -367,6 +367,14 @@ main {
 <section class="section gift-section" id="hadiah"><div class="container">
  <div class="eyebrow reveal">Tanda Kasih</div><h2 class="section-title reveal">Mintak Gauk</h2><p class="description reveal">Doa restu Anda merupakan hadiah terindah bagi kami. Namun, jika ingin berbagi tanda kasih, dapat melalui rekening berikut.</p>
  <div class="gift-card reveal"><div class="gift-symbol"><svg aria-hidden="true"><use href="#gift"/></svg></div><h3 id="bankName">Bank BCA</h3><p>Nomor rekening</p><div class="account-number" id="accountNumber">1234567890</div><p id="accountOwner">Atas nama: Nama Penerima</p><button class="copy-button" id="copyAccount">SALIN NOMOR REKENING</button></div>
+ <div class="gift-card reveal" id="giftCard2" style="display:none">
+  <div class="gift-symbol"><svg aria-hidden="true"><use href="#gift"/></svg></div>
+  <h3 id="bankName2"></h3>
+  <p>Nomor rekening</p>
+  <div class="account-number" id="accountNumber2"></div>
+  <p id="accountOwner2"></p>
+  <button class="copy-button" id="copyAccount2">SALIN NOMOR REKENING</button>
+ </div>
 </div></section>
 
 <!-- 02I. PENUTUP -->
@@ -463,6 +471,15 @@ function applyWeddingData() {
   setText("bankName", WEDDING_DATA.bankName);
   setText("accountNumber", WEDDING_DATA.accountNumber);
   setText("accountOwner", "Atas nama: " + (WEDDING_DATA.accountName || ""));
+
+  // Rekening kedua (opsional), seluruh data diambil dari data.js.
+  const hasSecondAccount = WEDDING_DATA.bankName2 && WEDDING_DATA.accountNumber2 && WEDDING_DATA.accountName2;
+  if (hasSecondAccount) {
+    $("giftCard2").style.display = "";
+    setText("bankName2", WEDDING_DATA.bankName2);
+    setText("accountNumber2", WEDDING_DATA.accountNumber2);
+    setText("accountOwner2", "Atas nama: " + WEDDING_DATA.accountName2);
+  }
 
   setPhoto("photoBride", "initial1", WEDDING_DATA.photo1);
   setPhoto("photoGroom", "initial2", WEDDING_DATA.photo2);
@@ -604,6 +621,16 @@ $("copyAccount").addEventListener("click", async () => {
     $("copyAccount").textContent = "SALIN MANUAL: " + WEDDING_DATA.accountNumber;
   }
   setTimeout(() => $("copyAccount").textContent = "SALIN NOMOR REKENING",2500);
+});
+
+$("copyAccount2").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(WEDDING_DATA.accountNumber2);
+    $("copyAccount2").textContent = "BERHASIL DISALIN ✓";
+  } catch {
+    $("copyAccount2").textContent = "SALIN MANUAL: " + WEDDING_DATA.accountNumber2;
+  }
+  setTimeout(() => $("copyAccount2").textContent = "SALIN NOMOR REKENING",2500);
 });
 
 // ==================================================
