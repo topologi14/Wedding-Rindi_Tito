@@ -712,3 +712,207 @@ footer {
   .cover-flower,
   .cover-card > .ornament::after { animation: none !important; }
 }
+
+/* ===== FINAL POLISH: COVER MOBILE + DEEP CALM MAROON + FLORAL ===== */
+:root {
+  --cream: #f4e9e6;
+  --paper: #fff9f5;
+  --gold: #a8794d;
+  --gold2: #d5b995;
+  --dark: #49202a;
+  --muted: #76535a;
+  --maroon: #702638;
+  --maroon-deep: #421522;
+  --maroon-soft: #874653;
+  --blush: #ead6d3;
+}
+
+body { color: var(--dark); background: #f4e9e6; }
+.section { background-color: #f8efeb; }
+.section-title,
+.person h3,
+.event-card h3,
+.map-card h3,
+.gift-card h3,
+.guestbook-heading,
+.thanks-title { color: #642334; }
+.eyebrow { color: #81404e; }
+.description,
+.person p,
+.event-card p,
+.map-card p,
+.gift-card p,
+.field label { color: #76545a; }
+
+/* Cover: ringkas di layar HP kecil, tanpa mengubah isi undangan */
+.cover {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 18px 16px;
+  overflow-y: auto;
+  background:
+    radial-gradient(ellipse at 10% 85%, #a85c6b55 0, transparent 28%),
+    radial-gradient(ellipse at 90% 12%, #9a4b5a48 0, transparent 30%),
+    linear-gradient(145deg, #642536 0%, #702638 48%, #431522 100%);
+}
+.cover-card {
+  width: min(100%, 500px);
+  min-height: 0;
+  padding: clamp(28px, 5vh, 54px) clamp(20px, 5vw, 42px);
+  background: linear-gradient(145deg, #fffaf6 0%, #f5e9e3 100%);
+  border-color: #c5a071;
+  outline-color: #e2c69c;
+  box-shadow: 0 20px 65px #250b1466;
+}
+.cover-card h1.cover-person-name {
+  color: #521b2a;
+  font-size: clamp(28px, 5.8vw, 48px);
+  line-height: 1.04;
+}
+.cover-card .eyebrow { color: #642334; }
+.cover-card > .ornament { margin: 15px 0 17px; color: #a8794d; }
+.cover-love-mark { width: 40px; height: 40px; margin: 5px auto; }
+.cover-card .line { margin: 17px auto 19px; }
+.cover-card > p { color: #76545a; }
+.cover-card .cover-recipient { font-size: clamp(16px, 3.5vw, 21px) !important; }
+.cover-flourish { margin: 8px 0 0; color: #a8794d; }
+.cover-date { margin-top: 12px; color: #642334; font-size: 10px; letter-spacing: 2px; }
+.cover-card .open-button {
+  min-height: 50px;
+  margin-top: 20px;
+  padding: 12px 20px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #783143, #4b1928);
+  border-color: #c6a16e;
+  box-shadow: 0 7px 18px #4b19282b;
+}
+.cover-flower-top { top: -36px; right: -30px; width: clamp(90px, 20vw, 150px); }
+.cover-flower-bottom { bottom: -42px; left: -34px; width: clamp(90px, 20vw, 150px); }
+
+/* Warna maroon lebih terasa di seluruh bidang, kartu, dan kontrol */
+.hero {
+  background:
+    linear-gradient(135deg, #f0dfdceF, #f7ece8e8),
+    url("https://images.unsplash.com/photo-1519741497674-611481863552?w=1600") center/cover fixed;
+}
+.hero h1, .hero-subtitle, .hero-date { color: #5b2030; }
+.profile, .map-section, .thanks-section { background: #fff8f4; }
+.quotes, .gift-section { background: linear-gradient(145deg, #ead6d3, #fff8f4 78%); }
+section#acara { background: #f1e2df; }
+.gallery-section, .rsvp-section { background: #ead8d5; }
+.event-card, .quote-card, .gift-card, .rsvp-form, .map-card, .guestbook-item {
+  background: #fff9f5;
+  border-color: #d2b5aa;
+  box-shadow: 0 12px 32px #4b192812;
+}
+.event-card:before { border-color: #d5b99588; }
+.gallery-item { border-color: #fff9f5; background: #e3cbc6; }
+.map-card { background: #f8eeea; }
+.field input, .field select, .field textarea {
+  border-color: #cdb0a9;
+  background: #fffdfb;
+  color: #49202a;
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  border-color: #874653;
+  box-shadow: 0 0 0 3px #70263818;
+}
+.open-button, .gold-button, .submit-button, .copy-button,
+.attendance-option input:checked + label {
+  background: #702638;
+  border-color: #702638;
+  color: #fff9f5;
+}
+.open-button:hover, .gold-button:hover, .submit-button:hover, .copy-button:hover,
+.attendance-option input:checked + label:hover { background: #421522; border-color: #421522; color: #fff9f5; }
+.account-number, .guestbook-item strong { color: #642334; }
+footer { background: linear-gradient(135deg, #4b1928, #35101c); color: #f0dfd9; }
+.control-button, .bottom-nav { border-color: #d2b5aa; background: #fff9f5f2; }
+.bottom-nav button.active, .bottom-nav button:hover { background: #702638; color: #fff9f5; }
+
+/* Hiasan botanical: bunga, daun, dan sulur; minim bintang */
+.section::before {
+  content: "❀";
+  top: 15px;
+  right: 2.8%;
+  color: #8b4a58;
+  opacity: .13;
+  font-size: clamp(58px, 9vw, 100px);
+}
+.section::after {
+  content: "❧";
+  bottom: 8px;
+  left: 2.5%;
+  color: #a8794d;
+  opacity: .16;
+  font-size: clamp(68px, 10vw, 112px);
+}
+.event-card::after,
+.quote-card::after,
+.gift-card::after,
+.map-card::after {
+  content: "❀";
+  position: absolute;
+  right: 13px;
+  top: 8px;
+  color: #a8794d;
+  opacity: .42;
+  font: 20px "Cormorant Garamond", serif;
+  pointer-events: none;
+}
+.quote-card, .gift-card, .map-card { position: relative; }
+.event-card { overflow: hidden; }
+.event-card::after { right: 14px; top: 9px; }
+.profile .person-frame { box-shadow: 0 10px 28px #4b19281c; }
+.ornament { color: #9a6d49; }
+.ornament-flourish { color: #9a6d49; }
+
+/* Animasi lembut, tidak berlebihan */
+@keyframes petal-drift {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-7px) rotate(2deg); }
+}
+.section::before { animation: petal-drift 12s ease-in-out infinite; }
+.section::after { animation: petal-drift 14s ease-in-out infinite reverse; }
+.event-card:hover, .gift-card:hover, .quote-card:hover, .map-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 17px 38px #4b19281c;
+}
+
+@media (max-width: 600px) {
+  .cover { padding: 12px 14px; }
+  .cover-card {
+    width: min(100%, 390px);
+    padding: 26px 18px;
+    min-height: 0;
+  }
+  .cover-couple { gap: 3px; margin: 12px auto 11px; }
+  .cover-card h1.cover-person-name { font-size: clamp(25px, 7.1vw, 34px); line-height: 1.02; }
+  .cover-love-mark { width: 34px; height: 34px; }
+  .cover-card > .ornament { margin: 10px 0 11px; font-size: 21px; }
+  .cover-card > .line { margin: 12px auto 13px; }
+  .cover-card > p { font-size: 10px; }
+  .cover-card .cover-recipient { font-size: 16px !important; }
+  .cover-flourish { margin-top: 5px; font-size: 21px; }
+  .cover-date { margin-top: 8px; font-size: 8px; letter-spacing: 1.5px; }
+  .cover-card .open-button { min-height: 44px; margin-top: 14px; padding: 10px 14px; font-size: 8px; letter-spacing: 1.1px; }
+  .cover-flower-top { top: -25px; right: -20px; width: 82px; }
+  .cover-flower-bottom { bottom: -28px; left: -22px; width: 82px; }
+  .section { padding: 62px 17px; }
+  .section::before { top: 8px; right: 1%; font-size: 58px; }
+  .section::after { bottom: 4px; left: 1%; font-size: 65px; }
+}
+
+@media (max-height: 650px) and (max-width: 600px) {
+  .cover { place-items: start center; }
+  .cover-card { margin: 8px auto; padding-top: 20px; padding-bottom: 20px; }
+  .cover-card > .ornament { margin: 7px 0; }
+  .cover-couple { margin: 8px auto; }
+  .cover-card > .line { margin: 9px auto; }
+  .cover-date { margin-top: 6px; }
+  .cover-card .open-button { margin-top: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section::before, .section::after { animation: none !important; }
+}
