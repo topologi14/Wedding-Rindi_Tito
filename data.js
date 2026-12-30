@@ -33,18 +33,17 @@ window.WEDDING_DATA = {
   address: "Jalan Lintas Selatan, GG. Sepakat, Dusun Benuang Raya, Desa Riam Piyang",
   mapUrl: "https://maps.google.com/?cid=14581232940751351919&entry=gps&g_st=ac",
 
-  // ==========================================
-  // WHATSAPP
-  // ==========================================
-  whatsapp: "08567103799",
+  // FOTO PROFIL MEMPELAI
+bridePhoto: "Pria.png",
+groomPhoto: "Pria.png",
 
   // ==========================================
   // FOTO
   // Masukkan URL atau lokasi file foto
   // ==========================================
   heroPhoto: "",
-  photo1: "Pria.png",
-  photo2: "Wanita.png",
+  photo1: "",
+  photo2: "",
   photo3: "",
 
   // ==========================================
