@@ -256,10 +256,6 @@ main {
   border: 1px solid var(--gold2);
   box-shadow: 0 8px 25px #80643c15;
 }
-.profile .person-frame::before {
-  content: ""; position: absolute; inset: 12px;
-  border: 1px solid #ffffffb5; z-index: 2; pointer-events: none;
-}
 .profile .person-frame img {
   display: block; width: 100%; height: 100%;
   object-fit: cover; object-position: center 35%; background: #f1e7d5;
@@ -282,7 +278,6 @@ main {
 @media (max-width: 600px) {
   .profile .couple { grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr); gap: 7px; margin: 35px auto; }
   .profile .person-frame { width: 100%; max-width: 145px; padding: 5px; margin-bottom: 15px; }
-  .profile .person-frame::before { inset: 9px; }
   .profile .initial { inset: 5px; font-size: 48px; }
   .profile .person h3 { font-size: clamp(17px, 4vw, 21px); }
   .profile .person p { font-size: 9px; }
