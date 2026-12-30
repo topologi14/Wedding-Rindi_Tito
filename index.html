@@ -622,17 +622,6 @@ $("rsvpForm").addEventListener("submit", async e => {
     // status server ke browser; daftar ucapan dimuat ulang setelah pengiriman.
     await fetch(RSVP_API, { method: "POST", mode: "no-cors", body: params });
     $("rsvpNotice").textContent = "Konfirmasi dikirim. Terima kasih atas ucapan dan doa Anda.";
-    const whatsappNumber = normalizeWhatsApp(WEDDING_DATA.whatsapp);
-    if (whatsappNumber) {
-      const waMessage = [
-        "Konfirmasi Kehadiran Undangan",
-        "Nama: " + nama,
-        "Kehadiran: " + kehadiran,
-        "Jumlah: " + jumlah,
-        "Ucapan: " + (ucapan || "-")
-      ].join("\n");
-      window.open("https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(waMessage), "_blank", "noopener");
-    }
     form.reset();
     $("guestCountField").style.display = "block";
     setTimeout(loadGuestbook, 1800);
