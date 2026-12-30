@@ -43,8 +43,8 @@ window.WEDDING_DATA = {
   // Masukkan URL atau lokasi file foto
   // ==========================================
   heroPhoto: "",
-  photo1: "",
-  photo2: "",
+  photo1: "Pria.png",
+  photo2: "Wanita.png",
   photo3: "",
 
   // ==========================================
