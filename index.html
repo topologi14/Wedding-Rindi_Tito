@@ -481,8 +481,11 @@ function applyWeddingData() {
     setText("accountOwner2", "Atas nama: " + WEDDING_DATA.accountName2);
   }
 
-  setPhoto("photoBride", "initial1", WEDDING_DATA.photo1);
-  setPhoto("photoGroom", "initial2", WEDDING_DATA.photo2);
+  // Foto profil mempelai memakai field khusus agar tidak tertukar dengan galeri.
+  setPhoto("photoBride", "initial1", WEDDING_DATA.bridePhoto);
+  setPhoto("photoGroom", "initial2", WEDDING_DATA.groomPhoto);
+
+  // Foto1, foto2, dan foto3 khusus untuk galeri Pengonang.
   setGalleryPhoto(0, WEDDING_DATA.photo1);
   setGalleryPhoto(1, WEDDING_DATA.photo2);
   setGalleryPhoto(2, WEDDING_DATA.photo3);
