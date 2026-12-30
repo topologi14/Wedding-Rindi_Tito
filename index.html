@@ -233,6 +233,62 @@ main {
 .guestbook-empty{text-align:center;padding:20px;color:var(--muted);font-size:10px}
 .rsvp-form .submit-button:disabled{opacity:.65;cursor:wait}
 
+
+/* ===== PROFIL MEMPELAI: DESAIN FOTO BARU ===== */
+.profile .couple {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 55px minmax(0, 1fr);
+  align-items: start;
+  gap: 20px;
+  max-width: 620px;
+  margin: 45px auto 35px;
+}
+.profile .person { min-width: 0; text-align: center; padding: 0; }
+.profile .person-frame {
+  position: relative;
+  width: min(100%, 190px);
+  aspect-ratio: 3 / 4;
+  height: auto;
+  padding: 7px;
+  margin: 0 auto 20px;
+  overflow: hidden;
+  background: #f1e7d5;
+  border: 1px solid var(--gold2);
+  box-shadow: 0 8px 25px #80643c15;
+}
+.profile .person-frame::before {
+  content: ""; position: absolute; inset: 12px;
+  border: 1px solid #ffffffb5; z-index: 2; pointer-events: none;
+}
+.profile .person-frame img {
+  display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: center 35%; background: #f1e7d5;
+}
+.profile .person-frame img[hidden], .profile .initial[hidden] { display: none !important; }
+.profile .initial {
+  position: absolute; inset: 7px; display: grid; place-items: center;
+  width: auto; height: auto; font: italic 65px "Cormorant Garamond", serif;
+  color: var(--gold); background: #f1e7d5;
+}
+.profile .person h3 {
+  font: 500 clamp(20px, 3vw, 27px)/1.2 "Cormorant Garamond", serif;
+  color: #80643f; margin: 0 auto 8px; overflow-wrap: anywhere;
+}
+.profile .person p { font-size: 10px; line-height: 1.8; color: var(--muted); }
+.profile .couple-and {
+  align-self: center; padding-top: 35px;
+  font: italic 42px "Cormorant Garamond", serif; color: var(--gold);
+}
+@media (max-width: 600px) {
+  .profile .couple { grid-template-columns: minmax(0, 1fr) 30px minmax(0, 1fr); gap: 7px; margin: 35px auto; }
+  .profile .person-frame { width: 100%; max-width: 145px; padding: 5px; margin-bottom: 15px; }
+  .profile .person-frame::before { inset: 9px; }
+  .profile .initial { inset: 5px; font-size: 48px; }
+  .profile .person h3 { font-size: clamp(17px, 4vw, 21px); }
+  .profile .person p { font-size: 9px; }
+  .profile .couple-and { font-size: 30px; padding-top: 35px; }
+}
+
 </style>
 </head>
 <body>
@@ -295,15 +351,35 @@ main {
 </div></section>
 
 <!-- 02B. PROFIL KEDUA MEMPELAI -->
-<section class="section profile" id="mempelai"><div class="container">
- <div class="eyebrow reveal">Kedua Mempelai</div><h2 class="section-title reveal">Wanita Terkasih & Laki Tercinta</h2>
- <p class="description reveal">Dengan penuh rasa syukur kepada Tuhan, kami kak mengadakan pernikahan.</p><div class="line reveal"></div>
- <div class="couple">
-  <div class="person reveal left"><div class="person-frame"><div class="initial" id="initial1">W</div><img id="photoBride" alt="Mempelai wanita" hidden></div><h3 id="brideName">Nama Wanita</h3><p id="brideParents">Putri dari Bapak ... & Ibu ...</p></div>
-  <div class="couple-and reveal">&</div>
-  <div class="person reveal right"><div class="person-frame"><div class="initial" id="initial2">P</div><img id="photoGroom" alt="Mempelai pria" hidden></div><h3 id="groomName">Nama Pria</h3><p id="groomParents">Putra dari Bapak ... & Ibu ...</p></div>
- </div><div class="ornament ornament-flourish reveal">✦</div><p class="description reveal">Satu Nafas, Satu Denyut, Satu Tujuan, dan Satu Perjalanan untuk Kembali Pada yang Satu.</p>
-</div></section>
+<section class="section profile" id="mempelai">
+  <div class="container">
+    <div class="eyebrow reveal">Kedua Mempelai</div>
+    <h2 class="section-title reveal">Wanita Terkasih & Laki Tercinta</h2>
+    <p class="description reveal">Dengan penuh rasa syukur kepada Tuhan, kami kak mengadakan pernikahan.</p>
+    <div class="line reveal"></div>
+    <div class="couple">
+      <div class="person reveal left">
+        <div class="person-frame">
+          <div class="initial" id="initial1">W</div>
+          <img id="photoBride" alt="Foto mempelai wanita" loading="eager" hidden>
+        </div>
+        <h3 id="brideName">Nama Wanita</h3>
+        <p id="brideParents">Putri dari Bapak ... & Ibu ...</p>
+      </div>
+      <div class="couple-and reveal">&</div>
+      <div class="person reveal right">
+        <div class="person-frame">
+          <div class="initial" id="initial2">P</div>
+          <img id="photoGroom" alt="Foto mempelai pria" loading="eager" hidden>
+        </div>
+        <h3 id="groomName">Nama Pria</h3>
+        <p id="groomParents">Putra dari Bapak ... & Ibu ...</p>
+      </div>
+    </div>
+    <div class="ornament ornament-flourish reveal">✦</div>
+    <p class="description reveal">Satu Nafas, Satu Denyut, Satu Tujuan, dan Satu Perjalanan untuk Kembali Pada yang Satu.</p>
+  </div>
+</section>
 
 <!-- 02C. KUTIPAN / CERITA CINTA -->
 <section class="section quotes" id="quotes"><div class="container">
@@ -421,33 +497,40 @@ function setText(id, value) {
   if (el && value !== undefined && value !== null) el.textContent = value;
 }
 
-function setPhoto(id, initialId, src) {
-  const img = $(id);
+function setProfilePhoto(imageId, initialId, photoSource, fallbackSource) {
+  const image = $(imageId);
   const initial = $(initialId);
+  if (!image || !initial) return;
 
-  if (!img) return;
+  image.hidden = true;
+  initial.hidden = false;
 
-  // Sembunyikan foto dan tampilkan inisial sebagai tampilan awal.
-  img.hidden = true;
-  if (initial) initial.hidden = false;
+  const sources = [photoSource, fallbackSource].filter((source, index, array) =>
+    source && String(source).trim() !== "" && array.indexOf(source) === index
+  );
+  let currentIndex = 0;
 
-  // Jika sumber foto kosong, gunakan inisial.
-  if (!src || !String(src).trim()) return;
-
-  // Atur event sebelum memuat gambar.
-  img.onload = () => {
-    img.hidden = false;
-    if (initial) initial.hidden = true;
-  };
-
-  img.onerror = () => {
-    img.hidden = true;
-    if (initial) initial.hidden = false;
-    console.warn("Foto gagal dimuat:", src);
-  };
-
-  // Muat foto profil.
-  img.src = src;
+  function loadNextPhoto() {
+    if (currentIndex >= sources.length) {
+      image.hidden = true;
+      initial.hidden = false;
+      console.error("Semua sumber foto gagal dimuat:", imageId);
+      return;
+    }
+    const source = sources[currentIndex];
+    image.onload = () => {
+      image.hidden = false;
+      initial.hidden = true;
+      console.log("Foto berhasil dimuat:", source);
+    };
+    image.onerror = () => {
+      console.warn("Foto gagal dimuat:", source);
+      currentIndex++;
+      loadNextPhoto();
+    };
+    image.src = source;
+  }
+  loadNextPhoto();
 }
 
 function setGalleryPhoto(index, src) {
@@ -504,8 +587,8 @@ function applyWeddingData() {
   }
 
   // Foto profil mempelai memakai field khusus agar tidak tertukar dengan galeri.
-  setPhoto("photoBride", "initial1", WEDDING_DATA.bridePhoto || "Wanita.png");
-  setPhoto("photoGroom", "initial2", WEDDING_DATA.groomPhoto || "Pria.png");
+  setProfilePhoto("photoBride", "initial1", WEDDING_DATA.bridePhoto, "Wanita.png");
+  setProfilePhoto("photoGroom", "initial2", WEDDING_DATA.groomPhoto, "Pria.png");
 
   // Foto1, foto2, dan foto3 khusus untuk galeri Pengonang.
   setGalleryPhoto(0, WEDDING_DATA.photo1);
