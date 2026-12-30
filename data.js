@@ -17,7 +17,7 @@ window.WEDDING_DATA = {
   akadTime: "07.00 WIB - Selesai",
   akadPlace: "Kediaman Mempelai Wanita",
   resepsiDate: "Sabtu, 23 Januari 2027",
-  resepsiTime: "11.00 WIB - 17.59 WIB",
+  resepsiTime: "08.00 WIB - 17.00 WIB",
   resepsiPlace: "Kediaman Mempelai Wanita",
 
   // LOKASI
