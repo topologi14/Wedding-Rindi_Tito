@@ -52,7 +52,7 @@ window.WEDDING_DATA = {
   // Format: MP3
   // Untuk mengganti lagu, ubah musicUrl saja
   // ==========================================
-  musicUrl: "Vaaste - dhvani bhanushali _ Tommy Kaganangan Cover _ accoustic Cover_compressed_compressed.m4a",
+  musicUrl: "Musik_nikahan.mp3",
 
   // ==========================================
   // REKENING
