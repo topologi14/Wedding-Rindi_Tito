@@ -263,27 +263,68 @@ $("copyAccount2").addEventListener("click", async () => {
 const RSVP_API = WEDDING_DATA.rsvpApi || "";
 
 // Jumlah tamu hanya diperlukan jika memilih hadir.
+const guestCountField = $("guestCountField");
 document.querySelectorAll('input[name="kehadiran"]').forEach(input => {
   input.addEventListener("change", () => {
-    $("guestCountField").style.display = input.value === "Hadir" && input.checked ? "block" : "none";
+    if (guestCountField) {
+      guestCountField.style.display = input.value === "Hadir" && input.checked ? "block" : "none";
+    }
   });
 });
+if (guestCountField) guestCountField.style.display = "none";
 
-// Ambil ucapan publik dari Google Sheets menggunakan JSONP.
-function loadGuestbook() {
+// JSONP dipakai agar komunikasi dengan Google Apps Script tidak terhalang CORS.
+function callRsvpApi(params, timeoutMs = 15000) {
+  return new Promise((resolve, reject) => {
+    if (!RSVP_API) {
+      reject(new Error("Alamat Google Apps Script belum diisi di data.js."));
+      return;
+    }
+
+    const callbackName = "weddingApiCallback_" + Date.now() + "_" + Math.floor(Math.random() * 100000);
+    const script = document.createElement("script");
+    const query = new URLSearchParams({ ...params, callback: callbackName, _: String(Date.now()) });
+    let settled = false;
+
+    const cleanup = () => {
+      clearTimeout(timer);
+      script.remove();
+      try { delete window[callbackName]; } catch (_) { window[callbackName] = undefined; }
+    };
+    const finish = (error, result) => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      if (error) reject(error);
+      else resolve(result);
+    };
+
+    window[callbackName] = result => finish(null, result);
+    script.onerror = () => finish(new Error("Tidak dapat menghubungi Google Apps Script."));
+    const timer = setTimeout(() => finish(new Error("Server tidak merespons. Periksa deployment Apps Script.")), timeoutMs);
+    script.src = RSVP_API + (RSVP_API.includes("?") ? "&" : "?") + query.toString();
+    document.body.appendChild(script);
+  });
+}
+
+// Ambil ucapan publik dari Google Sheets.
+async function loadGuestbook() {
   const list = $("guestbookList");
   if (!list) return;
-  const callbackName = "weddingGuestbookCallback";
-  window[callbackName] = function(data) {
+  list.innerHTML = '<p class="guestbook-empty">Memuat ucapan...</p>';
+
+  try {
+    const data = await callRsvpApi({ action: "list" });
     list.replaceChildren();
+
     if (!Array.isArray(data) || data.length === 0) {
       const empty = document.createElement("p");
       empty.className = "guestbook-empty";
       empty.textContent = "Belum ada ucapan. Jadilah yang pertama memberikan doa.";
       list.appendChild(empty);
-      delete window[callbackName];
       return;
     }
+
     data.forEach(item => {
       const card = document.createElement("article");
       card.className = "guestbook-item";
@@ -295,6 +336,7 @@ function loadGuestbook() {
       date.textContent = item.waktu || "";
       head.append(name, date);
       card.appendChild(head);
+
       if (item.ucapan) {
         const message = document.createElement("p");
         message.textContent = item.ucapan;
@@ -302,51 +344,60 @@ function loadGuestbook() {
       }
       list.appendChild(card);
     });
-    delete window[callbackName];
-  };
-  const previous = $("guestbookScript");
-  if (previous) previous.remove();
-  const script = document.createElement("script");
-  script.id = "guestbookScript";
-  script.src = RSVP_API + "?callback=" + callbackName + "&_=" + Date.now();
-  script.onerror = () => {
-    list.innerHTML = '<p class="guestbook-empty">Ucapan belum dapat dimuat. Silakan muat ulang halaman.</p>';
-    delete window[callbackName];
-  };
-  document.body.appendChild(script);
+  } catch (error) {
+    console.error("Gagal memuat buku tamu:", error);
+    list.innerHTML = '<p class="guestbook-empty">Ucapan belum dapat dimuat. Silakan coba muat ulang beberapa saat lagi.</p>';
+  }
 }
 
-$("rsvpForm").addEventListener("submit", async e => {
-  e.preventDefault();
-  const form = e.currentTarget;
-  const data = new FormData(form);
-  const nama = String(data.get("nama") || "").trim();
-  const kehadiran = String(data.get("kehadiran") || "");
-  const jumlah = kehadiran === "Hadir" ? String(data.get("jumlah") || "1 orang") : "0 orang";
-  const ucapan = String(data.get("pesan") || "").trim();
-  if (!nama || !kehadiran) {
-    $("rsvpNotice").textContent = "Mohon lengkapi nama dan pilihan kehadiran.";
-    return;
-  }
-  const button = form.querySelector(".submit-button");
-  button.disabled = true;
-  button.textContent = "MENGIRIM...";
-  const params = new URLSearchParams({ nama, kehadiran, jumlah, ucapan });
-  try {
-    // Apps Script menerima POST form-urlencoded. no-cors tidak mengembalikan
-    // status server ke browser; daftar ucapan dimuat ulang setelah pengiriman.
-    await fetch(RSVP_API, { method: "POST", mode: "no-cors", body: params });
-    $("rsvpNotice").textContent = "Konfirmasi dikirim. Terima kasih atas ucapan dan doa Anda.";
-    form.reset();
-    $("guestCountField").style.display = "block";
-    setTimeout(loadGuestbook, 1800);
-  } catch (error) {
-    $("rsvpNotice").textContent = "Pengiriman gagal. Silakan coba kembali.";
-  } finally {
-    button.disabled = false;
-    button.textContent = "KIRIM KONFIRMASI";
-  }
-});
+const rsvpForm = $("rsvpForm");
+if (rsvpForm) {
+  rsvpForm.addEventListener("submit", async e => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const nama = String(data.get("nama") || "").trim();
+    const kehadiran = String(data.get("kehadiran") || "");
+    const jumlah = kehadiran === "Hadir" ? String(data.get("jumlah") || "1 orang") : "0 orang";
+    const ucapan = String(data.get("pesan") || "").trim();
+    const notice = $("rsvpNotice");
+    const button = form.querySelector(".submit-button");
+
+    if (!nama || !["Hadir", "Tidak hadir"].includes(kehadiran)) {
+      notice.textContent = "Mohon lengkapi nama dan pilihan kehadiran.";
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = "MENGIRIM...";
+    notice.textContent = "Mengirim konfirmasi...";
+
+    try {
+      const result = await callRsvpApi({
+        action: "submit",
+        nama,
+        kehadiran,
+        jumlah,
+        ucapan
+      });
+
+      if (!result || result.success !== true) {
+        throw new Error((result && result.message) || "Konfirmasi belum berhasil disimpan.");
+      }
+
+      notice.textContent = "Konfirmasi berhasil disimpan. Terima kasih atas ucapan dan doa Anda.";
+      form.reset();
+      if (guestCountField) guestCountField.style.display = "none";
+      await loadGuestbook();
+    } catch (error) {
+      console.error("Gagal mengirim RSVP:", error);
+      notice.textContent = error.message || "Pengiriman gagal. Silakan coba kembali.";
+    } finally {
+      button.disabled = false;
+      button.textContent = "KIRIM KONFIRMASI";
+    }
+  });
+}
 
 loadGuestbook();
 
