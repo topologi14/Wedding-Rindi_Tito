@@ -62,6 +62,15 @@ window.WEDDING_DATA = {
   accountName: "RINDI LESTARI",
 
   // ==========================================
+  // REKENING KEDUA
+  // Isi jika ingin menampilkan rekening tambahan
+  // Kosongkan jika tidak digunakan
+  // ==========================================
+  bankName2: "BANK BSI",
+  accountNumber2: "7325531104",
+  accountName2: "TITO RAKHMAD TIMUR",
+
+  // ==========================================
   // KUTIPAN
   // ==========================================
   quote: "Di atas kelembutan hamparan permadani. Duduk mesra kekasih dihadapannya. Seraya mengucapkan kata - kata suci. Beribu kilauan mata hadir menggoda. Namun tak memalingkan perhatianku. Sebab kilau indah-mu lah yang terpantul dari mata mereka."
