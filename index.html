@@ -328,7 +328,6 @@ main {
 <section class="section gift-section" id="hadiah"><div class="container">
  <div class="eyebrow reveal">Tanda Kasih</div><h2 class="section-title reveal">Mintak Gauk</h2><p class="description reveal">Doa restu Anda merupakan hadiah terindah bagi kami. Namun, jika ingin berbagi tanda kasih, dapat melalui rekening berikut.</p>
  <div class="gift-card reveal"><div class="gift-symbol"><svg aria-hidden="true"><use href="#gift"/></svg></div><h3 id="bankName">Bank BCA</h3><p>Nomor rekening</p><div class="account-number" id="accountNumber">1234567890</div><p id="accountOwner">Atas nama: Nama Penerima</p><button class="copy-button" id="copyAccount">SALIN NOMOR REKENING</button></div>
- <div class="gift-card reveal" id="giftCard2" style="display:none"><div class="gift-symbol"><svg aria-hidden="true"><use href="#gift"/></svg></div><h3 id="bankName2"></h3><p>Nomor rekening</p><div class="account-number" id="accountNumber2"></div><p id="accountOwner2"></p><button class="copy-button" id="copyAccount2">SALIN NOMOR REKENING</button></div>
 </div></section>
 
 <section class="section thanks-section" id="penutup"><div class="container">
@@ -420,18 +419,6 @@ function applyWeddingData() {
   setText("accountNumber", WEDDING_DATA.accountNumber);
   setText("accountOwner", "Atas nama: " + (WEDDING_DATA.accountName || ""));
 
-  // Rekening kedua hanya ditampilkan jika ketiga datanya sudah diisi di data.js.
-  const hasSecondAccount = Boolean(
-    WEDDING_DATA.bankName2 && WEDDING_DATA.accountNumber2 && WEDDING_DATA.accountName2
-  );
-  const giftCard2 = $("giftCard2");
-  if (giftCard2 && hasSecondAccount) {
-    giftCard2.style.display = "block";
-    setText("bankName2", WEDDING_DATA.bankName2);
-    setText("accountNumber2", WEDDING_DATA.accountNumber2);
-    setText("accountOwner2", "Atas nama: " + WEDDING_DATA.accountName2);
-  }
-
   setPhoto("photoBride", "initial1", WEDDING_DATA.photo1);
   setPhoto("photoGroom", "initial2", WEDDING_DATA.photo2);
   setGalleryPhoto(0, WEDDING_DATA.photo1);
@@ -522,26 +509,15 @@ $("lightboxClose").addEventListener("click",closeLightbox);
 $("lightbox").addEventListener("click",e => {if(e.target === $("lightbox")) closeLightbox();});
 document.addEventListener("keydown",e => {if(e.key === "Escape") closeLightbox();});
 
-async function copyAccountNumber(number, button) {
+$("copyAccount").addEventListener("click", async () => {
   try {
-    await navigator.clipboard.writeText(number);
-    button.textContent = "BERHASIL DISALIN ✓";
+    await navigator.clipboard.writeText(WEDDING_DATA.accountNumber);
+    $("copyAccount").textContent = "BERHASIL DISALIN ✓";
   } catch {
-    button.textContent = "SALIN MANUAL: " + number;
+    $("copyAccount").textContent = "SALIN MANUAL: " + WEDDING_DATA.accountNumber;
   }
-  setTimeout(() => button.textContent = "SALIN NOMOR REKENING", 2500);
-}
-
-$("copyAccount").addEventListener("click", () => {
-  copyAccountNumber(WEDDING_DATA.accountNumber, $("copyAccount"));
+  setTimeout(() => $("copyAccount").textContent = "SALIN NOMOR REKENING",2500);
 });
-
-const copyAccount2 = $("copyAccount2");
-if (copyAccount2) {
-  copyAccount2.addEventListener("click", () => {
-    copyAccountNumber(WEDDING_DATA.accountNumber2, copyAccount2);
-  });
-}
 
 $("rsvpForm").addEventListener("submit", e => {
   e.preventDefault();
