@@ -405,3 +405,310 @@ main {
   .cover-date { font-size: 9px; letter-spacing: 2px; }
   .cover-card .open-button { padding: 14px 18px; font-size: 9px; letter-spacing: 1.4px; }
 }
+
+/* =====================================================
+   TEMA SELURUH UNDANGAN: CALM MAROON, IVORY & BOTANICAL
+   ===================================================== */
+:root {
+  --cream: #f7f1ed;
+  --paper: #fffaf6;
+  --gold: #a98255;
+  --gold2: #ddc8aa;
+  --dark: #512b32;
+  --muted: #8c7475;
+  --maroon: #702d3b;
+  --maroon-deep: #4d202b;
+  --maroon-soft: #8c5360;
+  --blush: #f1e5e1;
+}
+
+body {
+  background: var(--cream);
+  color: var(--dark);
+}
+
+.progress-track { background: #702d3b22; }
+.progress-bar { background: linear-gradient(90deg, #8b5360, #b58b5d); }
+
+.section {
+  isolation: isolate;
+}
+.section::before,
+.section::after {
+  position: absolute;
+  z-index: -1;
+  color: #9b6870;
+  opacity: .12;
+  pointer-events: none;
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(76px, 12vw, 130px);
+  line-height: 1;
+  animation: botanical-drift 11s ease-in-out infinite;
+}
+.section::before {
+  content: "❧";
+  top: 12px;
+  right: 2.5%;
+  transform: rotate(-24deg);
+}
+.section::after {
+  content: "❧";
+  bottom: 5px;
+  left: 2.5%;
+  transform: rotate(156deg);
+  animation-delay: -5s;
+}
+@keyframes botanical-drift {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50% { translate: 0 -8px; rotate: 4deg; }
+}
+
+.eyebrow { color: #956675; }
+.section-title,
+.person h3,
+.event-card h3,
+.map-card h3,
+.gift-card h3,
+.guestbook-heading,
+.thanks-title { color: var(--maroon); }
+.description,
+.person p,
+.event-card p,
+.map-card p,
+.gift-card p,
+.field label { color: var(--muted); }
+.line { background: linear-gradient(90deg, transparent, #b58b68, transparent); }
+.ornament { color: #a98255; }
+
+/* Sampul tetap memakai komposisi yang sudah disetujui */
+.cover {
+  background:
+    radial-gradient(ellipse at 15% 80%, #a65e6d40 0, transparent 30%),
+    radial-gradient(ellipse at 85% 15%, #a65e6d38 0, transparent 29%),
+    linear-gradient(140deg, #642536 0%, #702d3b 48%, #4d202b 100%);
+}
+.cover-card {
+  background: linear-gradient(145deg, #fffaf5 0%, #f8eee8 100%);
+  border-color: #c6a16f;
+  outline-color: #e0c69b;
+  box-shadow: 0 22px 65px #2c0d1766;
+}
+.cover-card .eyebrow,
+.cover-date { color: var(--maroon); }
+.cover-card h1.cover-person-name { color: #572330; }
+.cover-card > .ornament {
+  color: #a98255;
+  font-size: 0;
+  letter-spacing: 0;
+}
+.cover-card > .ornament::after {
+  content: "❀";
+  display: inline-block;
+  font: 27px "Cormorant Garamond", serif;
+  animation: flower-turn 18s linear infinite;
+}
+@keyframes flower-turn { to { transform: rotate(360deg); } }
+.cover-star { display: none; }
+.cover-flower { color: #b18a5d; filter: drop-shadow(0 3px 5px #4d202b18); }
+.cover-flower-top { animation: flower-sway 8s ease-in-out infinite; }
+.cover-flower-bottom { animation: flower-sway 8s ease-in-out infinite reverse; }
+@keyframes flower-sway { 0%,100% { translate: 0 0; } 50% { translate: 0 5px; } }
+.cover-love-mark { color: var(--maroon); }
+.cover-love-mark .cover-love-heart { fill: #702d3b; stroke: #702d3b; }
+.cover-card > .line { background: linear-gradient(90deg, transparent, #b58b68, transparent); }
+.cover-card > p { color: #8b6b70; }
+.cover-card .cover-recipient { color: #68414a; }
+.cover-flourish { color: #a98255; }
+.cover-card .open-button {
+  background: linear-gradient(135deg, #823b4b, #572330);
+  border-color: #c7a16c;
+  box-shadow: 0 8px 20px #5723302b;
+}
+.cover-card .open-button:hover { background: #4d202b; }
+
+/* Beranda */
+.hero {
+  background:
+    linear-gradient(135deg, #f8efebed, #f5e9e5e8),
+    url("https://images.unsplash.com/photo-1519741497674-611481863552?w=1600") center/cover fixed;
+}
+.hero:before { border-color: #a9825555; }
+.hero h1,
+.hero-subtitle { color: var(--maroon); }
+.hero-amp { color: #a98255; }
+.hero-date { color: var(--maroon); border-color: var(--gold2); }
+.time-box {
+  background: #fffaf6e8;
+  border-color: #d9c3b8;
+  box-shadow: 0 6px 18px #5723300a;
+}
+.time-box strong { color: var(--maroon); }
+
+/* Profil, kutipan, acara */
+.profile,
+.map-section,
+.thanks-section { background: #fffaf6; }
+.profile .person-frame {
+  border-color: #c7a16c;
+  background: #f1e5df;
+  box-shadow: 0 10px 28px #57233012;
+}
+.profile .person-frame img { background: #f1e5df; }
+.profile .initial { color: #a98255; background: #f1e5df; }
+.profile .person-frame:after { border-color: #ffffff88; }
+.profile .couple-and { color: #a98255; }
+.quotes,
+.gift-section { background: linear-gradient(145deg, #f2e6e2, #fffaf6 75%); }
+.quote-card,
+.gift-card {
+  background: #fffaf6;
+  border-color: #d8c1b4;
+  outline-color: #d9c2a455;
+  box-shadow: 0 18px 48px #57233012;
+}
+.quote-mark { color: #a98255; }
+.quote-text { color: #6b3a46; }
+
+/* Kartu acara */
+section#acara { background: #f8f1ed; }
+.event-card {
+  background: #fffaf6;
+  border-color: #d8c1b4;
+  box-shadow: 0 8px 24px #57233008;
+}
+.event-card:before { border-color: #d9c2a455; }
+.event-card:hover { box-shadow: 0 16px 35px #57233016; }
+.event-icon { color: #a98255; }
+
+/* Galeri */
+.gallery-section,
+.rsvp-section { background: #f2e7e3; }
+.gallery-item {
+  background: #e7d5d0;
+  border-color: #fffaf6;
+  box-shadow: 0 7px 20px #57233012;
+}
+.gallery-item:hover img { transform: scale(1.045); }
+
+/* Peta dan formulir */
+.map-card {
+  background: #f8efeb;
+  border-color: #d8c1b4;
+  box-shadow: 0 12px 30px #5723300c;
+}
+.map-frame { border-color: #d8c1b4; background: #eee2de; }
+.rsvp-form {
+  background: #fffaf6;
+  border-color: #d8c1b4;
+  box-shadow: 0 15px 35px #57233010;
+}
+.field input,
+.field select,
+.field textarea {
+  border-color: #ddc9c1;
+  background: #fffdfb;
+  color: #512b32;
+  outline-color: #9b6870;
+}
+.field input:focus,
+.field select:focus,
+.field textarea:focus { border-color: #9b6870; box-shadow: 0 0 0 3px #9b687018; }
+.attendance-option label {
+  border-color: #d8c1b4;
+  background: #fffdfb;
+  color: #8c7475;
+}
+.attendance-option input:checked + label {
+  background: #702d3b;
+  border-color: #702d3b;
+  color: #fffaf6;
+}
+.attendance-option input:focus-visible + label { outline-color: #702d3b; }
+
+/* Tombol dan buku tamu */
+.open-button,
+.gold-button,
+.submit-button,
+.copy-button {
+  border-color: #9b6870;
+  background: #702d3b;
+  color: #fffaf6;
+}
+.open-button:hover,
+.gold-button:hover,
+.submit-button:hover,
+.copy-button:hover {
+  background: #4d202b;
+  border-color: #4d202b;
+  color: #fffaf6;
+}
+.gift-symbol { color: #a98255; }
+.account-number { color: var(--maroon); }
+.guestbook-heading { color: var(--maroon); }
+.guestbook-item {
+  background: #fffaf6;
+  border-color: #ddc9c1;
+}
+.guestbook-item strong { color: var(--maroon); }
+.guestbook-item p { color: #65454b; }
+.guestbook-empty { color: var(--muted); }
+
+/* Penutup dan footer */
+.thanks-section { background: linear-gradient(145deg, #fffaf6, #f2e5e1); }
+.thanks-title { color: var(--maroon); }
+footer {
+  background: #542431;
+  color: #e8d8d1;
+  border-top: 1px solid #a9825566;
+}
+
+/* Navigasi dan kontrol */
+.control-button {
+  border-color: #d8c1b4;
+  background: #fffaf6ed;
+  color: #702d3b;
+  box-shadow: 0 5px 18px #35101b1a;
+}
+.bottom-nav {
+  background: #fffaf6ed;
+  border-color: #d8c1b4;
+  box-shadow: 0 8px 30px #35101b1a;
+}
+.bottom-nav button { color: #967d7d; }
+.bottom-nav button.active,
+.bottom-nav button:hover { color: #fffaf6; background: #702d3b; }
+.bottom-nav button:after {
+  background: #fffaf6;
+  border-color: #d8c1b4;
+  color: #702d3b;
+}
+.lightbox { background: #32141feF; }
+.lightbox-close { color: #fffaf6; }
+
+/* Animasi lembut saat elemen muncul dan saat kartu disentuh */
+.reveal { transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+.event-card,
+.gift-card,
+.quote-card,
+.map-card,
+.rsvp-form { transition: transform .45s ease, box-shadow .45s ease, background .45s ease; }
+.gift-card:hover,
+.quote-card:hover,
+.map-card:hover { transform: translateY(-3px); }
+.open-button { transition: transform .35s ease, box-shadow .35s ease, background .35s ease; }
+.open-button:hover { box-shadow: 0 11px 25px #57233035; }
+
+@media (max-width: 600px) {
+  .section::before,
+  .section::after { font-size: 76px; opacity: .09; }
+  .hero { background-attachment: scroll; }
+  .cover-flower-top { top: -38px; right: -29px; width: 120px; }
+  .cover-flower-bottom { bottom: -45px; left: -30px; width: 120px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section::before,
+  .section::after,
+  .cover-flower,
+  .cover-card > .ornament::after { animation: none !important; }
+}
