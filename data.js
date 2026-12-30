@@ -66,8 +66,8 @@ window.WEDDING_DATA = {
   // Isi jika ingin menampilkan rekening tambahan
   // Kosongkan jika tidak digunakan
   // ==========================================
-  bankName2: "BANK BSI",
-  accountNumber2: "7325531104",
+  bankName2: "DANA",
+  accountNumber2: "082256302961",
   accountName2: "TITO RAKHMAD TIMUR",
 
   // ==========================================
