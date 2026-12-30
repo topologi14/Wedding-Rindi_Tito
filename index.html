@@ -214,25 +214,6 @@ main {
   }
 }
 
-
-/* ===== RSVP & BUKU TAMU DIGITAL ===== */
-.attendance-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.attendance-option{position:relative}
-.attendance-option input{position:absolute;opacity:0;pointer-events:none}
-.attendance-option label{display:flex;align-items:center;justify-content:center;min-height:46px;padding:10px;border:1px solid var(--gold2);background:#fff;color:var(--muted);cursor:pointer;text-align:center;font-size:10px;transition:.25s}
-.attendance-option input:checked+label{background:var(--gold);border-color:var(--gold);color:#fff}
-.attendance-option input:focus-visible+label{outline:2px solid var(--dark);outline-offset:3px}
-.guestbook{max-width:450px;margin:34px auto 0;text-align:left}
-.guestbook-heading{text-align:center;font:500 34px/1.1 "Cormorant Garamond",serif;color:#80643f;margin-bottom:18px}
-.guestbook-list{display:grid;gap:12px}
-.guestbook-item{padding:17px 18px;background:#fffdf8;border:1px solid var(--gold2)}
-.guestbook-item-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
-.guestbook-item strong{font-size:11px;color:#80643f}
-.guestbook-item small{font-size:9px;color:var(--muted)}
-.guestbook-item p{margin-top:8px;font-size:11px;line-height:1.8;color:var(--dark);overflow-wrap:anywhere;white-space:pre-wrap}
-.guestbook-empty{text-align:center;padding:20px;color:var(--muted);font-size:10px}
-.rsvp-form .submit-button:disabled{opacity:.65;cursor:wait}
-
 </style>
 </head>
 <body>
@@ -254,12 +235,9 @@ main {
 
 <div class="progress-track"><div class="progress-bar" id="progressBar"></div></div>
 
-<!-- ==================================================
-     01. HALAMAN SAMPUL / TOMBOL BUKA UNDANGAN
-     ================================================== -->
 <div class="cover" id="cover">
  <div class="cover-card">
-  <div class="eyebrow">Undangan Nikah</div>
+  <div class="eyebrow">Undangan Nikah Tuk</div>
   <div class="ornament">✦ ❀ ✦</div>
   <div class="cover-couple">
    <h1 class="cover-person-name" id="coverBrideName">Nama Mempelai Wanita</h1>
@@ -275,16 +253,12 @@ main {
   <div class="cover-date" id="coverDate">TANGGAL PERNIKAHAN</div>
   <button class="open-button" id="openInvite">
    <svg class="open-envelope" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6.5h18v12H3z M3 7l9 7 9-7"/><path class="envelope-flap" d="m3 7 9 7 9-7"/></svg>
-   <span>BUKAK UNDANGAN BAH</span>
+   <span>MUKA UNDANGAN</span>
   </button>
  </div>
 </div>
 
-<!-- ==================================================
-     02. ISI UTAMA UNDANGAN
-     ================================================== -->
 <main id="main">
-<!-- 02A. BERANDA DAN HITUNG MUNDUR -->
 <section class="section hero" id="opening"><div class="container hero-content">
  <div class="eyebrow reveal">Ngeraya Ngebangun Cinta</div><div class="ornament reveal">✦ ❀ ✦</div>
  <h1 class="reveal" id="heroNames">Nama &amp; Nama</h1>
@@ -294,10 +268,9 @@ main {
  <div class="countdown reveal"><div class="time-box"><strong id="days">00</strong><span>HARI</span></div><div class="time-box"><strong id="hours">00</strong><span>JAM</span></div><div class="time-box"><strong id="minutes">00</strong><span>MENIT</span></div><div class="time-box"><strong id="seconds">00</strong><span>DETIK</span></div></div>
 </div></section>
 
-<!-- 02B. PROFIL KEDUA MEMPELAI -->
 <section class="section profile" id="mempelai"><div class="container">
  <div class="eyebrow reveal">Kedua Mempelai</div><h2 class="section-title reveal">Wanita Terkasih & Laki Tercinta</h2>
- <p class="description reveal">Dengan penuh rasa syukur kepada Tuhan, kami kak mengadakan pernikahan.</p><div class="line reveal"></div>
+ <p class="description reveal">Dengan penuh rasa syukur kepada Tuhan, kami bermaksud menyelenggarakan pernikahan kami.</p><div class="line reveal"></div>
  <div class="couple">
   <div class="person reveal left"><div class="person-frame"><div class="initial" id="initial1">W</div><img id="photoBride" alt="Mempelai wanita" hidden></div><h3 id="brideName">Nama Wanita</h3><p id="brideParents">Putri dari Bapak ... & Ibu ...</p></div>
   <div class="couple-and reveal">&</div>
@@ -305,22 +278,19 @@ main {
  </div><div class="ornament ornament-flourish reveal">✦</div><p class="description reveal">Satu Nafas, Satu Denyut, Satu Tujuan, dan Satu Perjalanan untuk Kembali Pada yang Satu.</p>
 </div></section>
 
-<!-- 02C. KUTIPAN / CERITA CINTA -->
 <section class="section quotes" id="quotes"><div class="container">
  <div class="eyebrow reveal">Risalah Cinta</div><h2 class="section-title reveal">Bisikan Kekasih</h2>
  <div class="quote-card reveal"><div class="quote-mark">“</div><p class="quote-text" id="quoteText">Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan pasangan-pasangan untukmu agar kamu merasa tenteram.</p><div class="line"></div><div class="eyebrow">Selalu Bersama Meh</div></div>
 </div></section>
 
-<!-- 02D. DETAIL AKAD DAN RESEPSI -->
 <section class="section" id="acara"><div class="container">
- <div class="eyebrow reveal">Rangkaian Acara</div><h2 class="section-title reveal">Notai Acara</h2><p class="description reveal">Merupakan suatu kebahagiaan bagi kami apabila menyadik berkenan datang.</p>
+ <div class="eyebrow reveal">Rangkaian Acara</div><h2 class="section-title reveal">Notai Acara</h2><p class="description reveal">Merupakan suatu kebahagiaan bagi kami apabila menyadik berkenan hadir.</p>
  <div class="event-list">
   <div class="event-card reveal left"><div class="event-icon"><svg aria-hidden="true"><use href="#rings"/></svg></div><h3>Akad Nikah</h3><p id="akadDate">Sabtu, 23 Januari 2027</p><p id="akadTime">08.00 WIB – Selesai</p><p id="akadPlace">Tempat akad nikah</p></div>
   <div class="event-card reveal right"><div class="event-icon"><svg aria-hidden="true"><use href="#celebrate"/></svg></div><h3>Resepsi</h3><p id="resepsiDate">Sabtu, 23 Januari 2027</p><p id="resepsiTime">11.00 WIB – Selesai</p><p id="resepsiPlace">Tempat resepsi</p></div>
  </div>
 </div></section>
 
-<!-- 02E. GALERI FOTO -->
 <section class="section gallery-section" id="galeri"><div class="container">
  <div class="eyebrow reveal">Galeri Bahagia</div><h2 class="section-title reveal">Pengonang</h2><p class="description reveal">Kita Hidup di Atas Panggung Sandiwara, Setiap Sandiwara Memiliki Cerita, dan Setiap Cerita Menjadi Sebuah Kenangan.</p>
  <div class="gallery">
@@ -330,9 +300,8 @@ main {
  </div>
 </div></section>
 
-<!-- 02F. ALAMAT DAN PETA LOKASI -->
 <section class="section map-section" id="lokasi"><div class="container">
- <div class="eyebrow reveal">Alamat Nikah</div><h2 class="section-title reveal">Balai Pelotak Acara</h2>
+ <div class="eyebrow reveal">Alamat Nikah</div><h2 class="section-title reveal">Balai Lokasi Acara</h2>
  <div class="map-card reveal">
   <div class="map-icon"><svg aria-hidden="true"><use href="#pin"/></svg></div>
   <h3 id="venueName">Nama Gedung / Lokasi</h3>
@@ -344,40 +313,23 @@ main {
  </div>
 </div></section>
 
-<!-- 02G. RSVP / KONFIRMASI KEHADIRAN DAN BUKU TAMU -->
 <section class="section rsvp-section" id="rsvp"><div class="container">
  <div class="eyebrow reveal">Info Datang Pesta</div><h2 class="section-title reveal">Konfirmasi Kehadiran</h2><p class="description reveal">Mintak Rela konfirmasi kehadiran Bah Menyadik melalui formulir berikut.</p>
  <form class="rsvp-form reveal" id="rsvpForm">
-  <div class="field"><label for="guestName">Nama lengkap</label><input id="guestName" name="nama" type="text" placeholder="Masukkan nama Anda" maxlength="100" required></div>
-  <div class="field"><label>Info kehadiran</label>
-   <div class="attendance-options">
-    <div class="attendance-option"><input id="attendYes" type="radio" name="kehadiran" value="Hadir" required><label for="attendYes">Insyaallah Datang</label></div>
-    <div class="attendance-option"><input id="attendNo" type="radio" name="kehadiran" value="Tidak hadir" required><label for="attendNo">Insyaallah Nak Datang</label></div>
-   </div>
-  </div>
-  <div class="field" id="guestCountField"><label for="guestCount">Jumlah tamu</label><select id="guestCount" name="jumlah"><option>1 orang</option><option>2 orang</option><option>3 orang</option><option>4 orang</option></select></div>
-  <div class="field"><label for="message">Ucapan dan doa</label><textarea id="message" name="pesan" rows="4" maxlength="1000" placeholder="Tuliskan ucapan dan doa..."></textarea></div>
+  <div class="field"><label for="guestName">Nama lengkap</label><input id="guestName" name="nama" type="text" placeholder="Masukkan nama Anda" required></div>
+  <div class="field"><label for="attendance">Info kehadiran</label><select id="attendance" name="kehadiran" required><option value="">Pilih konfirmasi</option><option value="Hadir">Insyaallah hadir</option><option value="Tidak hadir">Mohon maaf, tidak dapat hadir</option></select></div>
+  <div class="field"><label for="guestCount">Jumlah tamu</label><select id="guestCount" name="jumlah"><option>1 orang</option><option>2 orang</option><option>3 orang</option><option>4 orang</option></select></div>
+  <div class="field"><label for="message">Ucapan dan doa</label><textarea id="message" name="pesan" rows="4" placeholder="Tuliskan ucapan dan doa..."></textarea></div>
   <button class="submit-button" type="submit">KIRIM KONFIRMASI</button>
-  <p id="rsvpNotice" style="font-size:10px;color:var(--muted);margin-top:12px;text-align:center">Konfirmasi dan ucapan Anda akan dibagikan di buku tamu undangan.</p>
+  <p id="rsvpNotice" style="font-size:10px;color:var(--muted);margin-top:12px;text-align:center">Formulir ini akan membuka WhatsApp untuk mengirim konfirmasi.</p>
  </form>
- <div class="guestbook reveal" id="guestbook"><h3 class="guestbook-heading">Ucapan dan Doa</h3><div class="guestbook-list" id="guestbookList"><p class="guestbook-empty">Memuat ucapan...</p></div></div>
 </div></section>
 
-<!-- 02H. HADIAH / REKENING -->
 <section class="section gift-section" id="hadiah"><div class="container">
  <div class="eyebrow reveal">Tanda Kasih</div><h2 class="section-title reveal">Mintak Gauk</h2><p class="description reveal">Doa restu Anda merupakan hadiah terindah bagi kami. Namun, jika ingin berbagi tanda kasih, dapat melalui rekening berikut.</p>
  <div class="gift-card reveal"><div class="gift-symbol"><svg aria-hidden="true"><use href="#gift"/></svg></div><h3 id="bankName">Bank BCA</h3><p>Nomor rekening</p><div class="account-number" id="accountNumber">1234567890</div><p id="accountOwner">Atas nama: Nama Penerima</p><button class="copy-button" id="copyAccount">SALIN NOMOR REKENING</button></div>
- <div class="gift-card reveal" id="giftCard2" style="display:none">
-  <div class="gift-symbol"><svg aria-hidden="true"><use href="#gift"/></svg></div>
-  <h3 id="bankName2"></h3>
-  <p>Nomor rekening</p>
-  <div class="account-number" id="accountNumber2"></div>
-  <p id="accountOwner2"></p>
-  <button class="copy-button" id="copyAccount2">SALIN NOMOR REKENING</button>
- </div>
 </div></section>
 
-<!-- 02I. PENUTUP -->
 <section class="section thanks-section" id="penutup"><div class="container">
  <div class="ornament reveal">✦ ❀ ✦</div><div class="eyebrow reveal">Terima Kasih</div><h2 class="thanks-title reveal">Minta Rela</h2>
  <p class="description reveal">Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
@@ -386,12 +338,10 @@ main {
 <footer>© <span id="year"></span> NIKAH KAMI DUA <span id="footerNames">NAMA & NAMA</span><br>Digawai Dengan Penoh Cinta Kasih.</footer>
 </main>
 
-<!-- 03. TOMBOL KONTROL MUSIK DAN LAYAR PENUH -->
 <div class="controls" id="controls">
  <button class="control-button" id="musicButton" aria-label="Putar atau jeda musik"><svg><use href="#music"/></svg></button>
  <button class="control-button" id="fullscreenButton" aria-label="Layar penuh"><svg><use href="#fullscreen"/></svg></button>
 </div>
-<!-- 04. NAVIGASI BAWAH -->
 <nav class="bottom-nav" id="bottomNav" aria-label="Navigasi undangan"><div class="bottom-nav-inner">
  <button class="active" data-target="opening" data-label="Beranda" aria-label="Beranda"><svg><use href="#home"/></svg></button>
  <button data-target="mempelai" data-label="Mempelai" aria-label="Mempelai"><svg><use href="#heart"/></svg></button>
@@ -405,7 +355,7 @@ main {
 
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Pratinjau foto"><button class="lightbox-close" id="lightboxClose" aria-label="Tutup">&times;</button><img id="lightboxImage" alt="Foto galeri diperbesar"></div>
 
-<!-- 05. DATA UNDANGAN: EDIT NAMA, TANGGAL, FOTO, MUSIK, REKENING DI data.js -->
+<!-- Data undangan dipisahkan ke file data.js -->
 <script src="data.js"></script>
 <script>
 const WEDDING_DATA = window.WEDDING_DATA || {};
@@ -413,31 +363,18 @@ const WEDDING_DATA = window.WEDDING_DATA || {};
 const $ = id => document.getElementById(id);
 const coupleNames = `${WEDDING_DATA.brideShort || WEDDING_DATA.brideName || "Mempelai Wanita"} & ${WEDDING_DATA.groomShort || WEDDING_DATA.groomName || "Mempelai Pria"}`;
 
-// ==================================================
-// 05A. FUNGSI DASAR DAN PENGISIAN DATA DARI data.js
-// ==================================================
 function setText(id, value) {
   const el = $(id);
   if (el && value !== undefined && value !== null) el.textContent = value;
 }
 function setPhoto(id, initialId, src) {
+  if (!src) return;
   const img = $(id);
-  const initial = $(initialId);
-  if (!img || !src) return;
-
-  // Tampilkan foto hanya jika file benar-benar berhasil dimuat.
-  // Jika nama/lokasi file salah, huruf inisial tetap terlihat.
-  img.hidden = true;
-  img.onload = () => {
-    img.hidden = false;
-    if (initial) initial.hidden = true;
-  };
-  img.onerror = () => {
-    img.hidden = true;
-    if (initial) initial.hidden = false;
-    console.warn(`Foto tidak ditemukan atau gagal dimuat: ${src}`);
-  };
+  if (!img) return;
   img.src = src;
+  img.hidden = false;
+  const initial = $(initialId);
+  if (initial) initial.hidden = true;
 }
 function setGalleryPhoto(index, src) {
   if (!src) return;
@@ -482,20 +419,10 @@ function applyWeddingData() {
   setText("accountNumber", WEDDING_DATA.accountNumber);
   setText("accountOwner", "Atas nama: " + (WEDDING_DATA.accountName || ""));
 
-  // Rekening kedua (opsional), seluruh data diambil dari data.js.
-  const hasSecondAccount = WEDDING_DATA.bankName2 && WEDDING_DATA.accountNumber2 && WEDDING_DATA.accountName2;
-  if (hasSecondAccount) {
-    $("giftCard2").style.display = "";
-    setText("bankName2", WEDDING_DATA.bankName2);
-    setText("accountNumber2", WEDDING_DATA.accountNumber2);
-    setText("accountOwner2", "Atas nama: " + WEDDING_DATA.accountName2);
-  }
-
-  // Foto profil mempelai memakai field khusus agar tidak tertukar dengan galeri.
+  // Foto profil mempelai menggunakan field khusus di data.js
   setPhoto("photoBride", "initial1", WEDDING_DATA.bridePhoto);
   setPhoto("photoGroom", "initial2", WEDDING_DATA.groomPhoto);
-
-  // Foto1, foto2, dan foto3 khusus untuk galeri Pengonang.
+  // Foto galeri tetap menggunakan photo1, photo2, dan photo3
   setGalleryPhoto(0, WEDDING_DATA.photo1);
   setGalleryPhoto(1, WEDDING_DATA.photo2);
   setGalleryPhoto(2, WEDDING_DATA.photo3);
@@ -508,47 +435,11 @@ function applyWeddingData() {
 }
 applyWeddingData();
 
-// ==================================================
-// 05B. PROSES MEMBUKA UNDANGAN + AUTOPLAY MUSIK + FULLSCREEN
-// ==================================================
 const cover = $("cover"), main = $("main");
-
-// Siapkan musik saat tombol "Buka Undangan" ditekan.
-// Pemutaran dipicu oleh klik pengguna agar sesuai aturan autoplay browser.
-function startWeddingMusic() {
-  if (!WEDDING_DATA.musicUrl) return;
-  if (!audio) {
-    audio = new Audio(WEDDING_DATA.musicUrl);
-    audio.loop = true;
-    audio.preload = "auto";
-    audio.addEventListener("ended", () => $("musicButton").classList.remove("playing"));
-  }
-  audio.play().then(() => {
-    $("musicButton").classList.add("playing");
-  }).catch(() => {
-    // Jika browser menolak autoplay, tamu tetap bisa menekan tombol musik.
-    $("musicButton").classList.remove("playing");
-  });
-}
-
-// Coba aktifkan layar penuh dari klik yang sama dengan tombol buka undangan.
-// Beberapa browser/ponsel tidak mengizinkan fullscreen otomatis; tombol fullscreen
-// di sisi halaman tetap tersedia sebagai alternatif.
-function requestInviteFullscreen() {
-  if (!document.fullscreenElement && document.documentElement.requestFullscreen) {
-    document.documentElement.requestFullscreen().catch(() => {});
-  }
-}
-
 $("openInvite").addEventListener("click", () => {
   const button = $("openInvite");
   button.classList.add("opening");
   button.disabled = true;
-
-  // Kedua fungsi dipanggil langsung dari interaksi pengguna.
-  startWeddingMusic();
-  requestInviteFullscreen();
-
   setTimeout(() => {
     cover.classList.add("hide");
     main.classList.add("open");
@@ -562,9 +453,6 @@ $("openInvite").addEventListener("click", () => {
 });
 document.body.style.overflow = "hidden";
 
-// ==================================================
-// 05C. HITUNG MUNDUR MENUJU HARI PERNIKAHAN
-// ==================================================
 function startCountdown() {
   const target = new Date(WEDDING_DATA.dateISO).getTime();
   function update() {
@@ -618,9 +506,6 @@ document.querySelectorAll(".gallery-item img").forEach(img => {
     $("lightbox").classList.add("show");
   });
 });
-// ==================================================
-// 05D. GALERI FOTO DAN SALIN NOMOR REKENING
-// ==================================================
 function closeLightbox() {$("lightbox").classList.remove("show");}
 $("lightboxClose").addEventListener("click",closeLightbox);
 $("lightbox").addEventListener("click",e => {if(e.target === $("lightbox")) closeLightbox();});
@@ -636,120 +521,31 @@ $("copyAccount").addEventListener("click", async () => {
   setTimeout(() => $("copyAccount").textContent = "SALIN NOMOR REKENING",2500);
 });
 
-$("copyAccount2").addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText(WEDDING_DATA.accountNumber2);
-    $("copyAccount2").textContent = "BERHASIL DISALIN ✓";
-  } catch {
-    $("copyAccount2").textContent = "SALIN MANUAL: " + WEDDING_DATA.accountNumber2;
-  }
-  setTimeout(() => $("copyAccount2").textContent = "SALIN NOMOR REKENING",2500);
-});
-
-// ==================================================
-// 05E. GOOGLE SHEETS: RSVP DAN BUKU TAMU DIGITAL
-// ==================================================
-const RSVP_API = "https://script.google.com/macros/s/AKfycby-oO06HplYc6M94K9TJRyvv4JkURnk4ztvyiGgfT3Wp4oxvq_GK4MxNgBI2h6pODtn/exec";
-
-// Jumlah tamu hanya diperlukan jika memilih hadir.
-document.querySelectorAll('input[name="kehadiran"]').forEach(input => {
-  input.addEventListener("change", () => {
-    $("guestCountField").style.display = input.value === "Hadir" && input.checked ? "block" : "none";
-  });
-});
-
-// Ambil ucapan publik dari Google Sheets menggunakan JSONP.
-function loadGuestbook() {
-  const list = $("guestbookList");
-  if (!list) return;
-  const callbackName = "weddingGuestbookCallback";
-  window[callbackName] = function(data) {
-    list.replaceChildren();
-    if (!Array.isArray(data) || data.length === 0) {
-      const empty = document.createElement("p");
-      empty.className = "guestbook-empty";
-      empty.textContent = "Belum ada ucapan. Jadilah yang pertama memberikan doa.";
-      list.appendChild(empty);
-      delete window[callbackName];
-      return;
-    }
-    data.forEach(item => {
-      const card = document.createElement("article");
-      card.className = "guestbook-item";
-      const head = document.createElement("div");
-      head.className = "guestbook-item-head";
-      const name = document.createElement("strong");
-      name.textContent = item.nama || "Tamu undangan";
-      const date = document.createElement("small");
-      date.textContent = item.waktu || "";
-      head.append(name, date);
-      card.appendChild(head);
-      if (item.ucapan) {
-        const message = document.createElement("p");
-        message.textContent = item.ucapan;
-        card.appendChild(message);
-      }
-      list.appendChild(card);
-    });
-    delete window[callbackName];
-  };
-  const previous = $("guestbookScript");
-  if (previous) previous.remove();
-  const script = document.createElement("script");
-  script.id = "guestbookScript";
-  script.src = RSVP_API + "?callback=" + callbackName + "&_=" + Date.now();
-  script.onerror = () => {
-    list.innerHTML = '<p class="guestbook-empty">Ucapan belum dapat dimuat. Silakan muat ulang halaman.</p>';
-    delete window[callbackName];
-  };
-  document.body.appendChild(script);
-}
-
-$("rsvpForm").addEventListener("submit", async e => {
+$("rsvpForm").addEventListener("submit", e => {
   e.preventDefault();
-  const form = e.currentTarget;
-  const data = new FormData(form);
-  const nama = String(data.get("nama") || "").trim();
-  const kehadiran = String(data.get("kehadiran") || "");
-  const jumlah = kehadiran === "Hadir" ? String(data.get("jumlah") || "1 orang") : "0 orang";
-  const ucapan = String(data.get("pesan") || "").trim();
-  if (!nama || !kehadiran) {
-    $("rsvpNotice").textContent = "Mohon lengkapi nama dan pilihan kehadiran.";
+  const data = new FormData(e.currentTarget);
+  const message = [
+    "Konfirmasi Kehadiran Undangan",
+    "Nama: " + data.get("nama"),
+    "Kehadiran: " + data.get("kehadiran"),
+    "Jumlah: " + data.get("jumlah"),
+    "Ucapan: " + (data.get("pesan") || "-")
+  ].join("\n");
+  const whatsappNumber = normalizeWhatsApp(WEDDING_DATA.whatsapp);
+  if (!whatsappNumber) {
+    $("rsvpNotice").textContent = "Pemilik undangan belum mengatur nomor WhatsApp. Silakan hubungi keluarga mempelai.";
     return;
   }
-  const button = form.querySelector(".submit-button");
-  button.disabled = true;
-  button.textContent = "MENGIRIM...";
-  const params = new URLSearchParams({ nama, kehadiran, jumlah, ucapan });
-  try {
-    // Apps Script menerima POST form-urlencoded. no-cors tidak mengembalikan
-    // status server ke browser; daftar ucapan dimuat ulang setelah pengiriman.
-    await fetch(RSVP_API, { method: "POST", mode: "no-cors", body: params });
-    $("rsvpNotice").textContent = "Konfirmasi dikirim. Terima kasih atas ucapan dan doa Anda.";
-    form.reset();
-    $("guestCountField").style.display = "block";
-    setTimeout(loadGuestbook, 1800);
-  } catch (error) {
-    $("rsvpNotice").textContent = "Pengiriman gagal. Silakan coba kembali.";
-  } finally {
-    button.disabled = false;
-    button.textContent = "KIRIM KONFIRMASI";
-  }
+  window.open("https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message),"_blank","noopener");
 });
 
-loadGuestbook();
-
-// ==================================================
-// 05F. KONTROL MUSIK DAN LAYAR PENUH
-// ==================================================
 let audio = null;
 $("musicButton").addEventListener("click", async () => {
-  if (!WEDDING_DATA.musicUrl) return;
-  if (!audio) {
-    audio = new Audio(WEDDING_DATA.musicUrl);
-    audio.loop = true;
-    audio.preload = "auto";
+  if (!WEDDING_DATA.musicUrl) {
+    alert("Tambahkan URL file musik pada WEDDING_DATA.musicUrl terlebih dahulu.");
+    return;
   }
+  if (!audio) audio = new Audio(WEDDING_DATA.musicUrl);
   try {
     if (audio.paused) {
       await audio.play();
@@ -759,7 +555,7 @@ $("musicButton").addEventListener("click", async () => {
       $("musicButton").classList.remove("playing");
     }
   } catch {
-    $("musicButton").classList.remove("playing");
+    alert("Musik tidak dapat diputar. Periksa URL file audio.");
   }
 });
 
