@@ -421,13 +421,23 @@ function setText(id, value) {
   if (el && value !== undefined && value !== null) el.textContent = value;
 }
 function setPhoto(id, initialId, src) {
-  if (!src) return;
   const img = $(id);
-  if (!img) return;
-  img.src = src;
-  img.hidden = false;
   const initial = $(initialId);
-  if (initial) initial.hidden = true;
+  if (!img || !src) return;
+
+  // Tampilkan foto hanya jika file benar-benar berhasil dimuat.
+  // Jika nama/lokasi file salah, huruf inisial tetap terlihat.
+  img.hidden = true;
+  img.onload = () => {
+    img.hidden = false;
+    if (initial) initial.hidden = true;
+  };
+  img.onerror = () => {
+    img.hidden = true;
+    if (initial) initial.hidden = false;
+    console.warn(`Foto tidak ditemukan atau gagal dimuat: ${src}`);
+  };
+  img.src = src;
 }
 function setGalleryPhoto(index, src) {
   if (!src) return;
