@@ -36,8 +36,8 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}.serif{font-fami
 .quote-card{max-width:540px;padding:40px 25px;margin:32px auto;background:#fffdf8;border:1px solid var(--gold2);outline:1px solid #ddc99e55;outline-offset:6px;box-shadow:0 20px 55px #80643c15}
 .quote-mark{font:80px/.8 Georgia,serif;color:var(--gold)}.quote-text{font:italic 25px/1.5 "Cormorant Garamond",serif;color:#80643f;margin:23px 0}
 .event-list{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:35px}.event-card{position:relative;padding:32px 18px;background:#fffdf8;border:1px solid var(--gold2);transition:.4s}.event-card:before{content:"";position:absolute;inset:7px;border:1px solid #ddc99e55;pointer-events:none}.event-card:hover{transform:translateY(-5px);box-shadow:0 15px 35px #80643c18}.event-icon{color:var(--gold);font-size:25px;margin-bottom:12px;display:flex;justify-content:center;align-items:center}.event-icon svg,.map-icon svg,.gift-symbol svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}.event-card h3{font:500 32px "Cormorant Garamond",serif;color:#80643f;margin-bottom:12px}.event-card p{font-size:10px;line-height:2;color:var(--muted)}
-.gallery-section,.rsvp-section{background:#eee5d6}.gallery{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:180px 180px;gap:10px;margin:32px auto}.gallery-item{position:relative;overflow:hidden;background:#e1d2b9;border:4px solid #fffdf8;cursor:pointer}.gallery-item:first-child{grid-row:span 2}.gallery-item img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s}.gallery-item:hover img{transform:scale(1.06)}
-.lightbox{display:none;position:fixed;inset:0;z-index:500;background:#211b15ed;align-items:center;justify-content:center;padding:20px}.lightbox.show{display:flex}.lightbox img{max-width:100%;max-height:85vh;object-fit:contain}.lightbox-close{position:absolute;right:20px;top:15px;color:white;background:transparent;border:0;font-size:32px}
+.rsvp-section{background:#eee5d6}
+
 .map-card{max-width:520px;margin:30px auto;padding:32px 22px;background:#f8f4ec;border:1px solid var(--gold2)}.map-icon{font-size:32px;color:var(--gold);margin-bottom:12px;display:flex;justify-content:center}.gift-symbol{display:flex;justify-content:center}.map-card h3,.gift-card h3{font:500 32px "Cormorant Garamond",serif;color:#80643f}.map-card p{font-size:11px;line-height:2;color:var(--muted)}
 .map-frame{width:100%;height:300px;margin:24px auto 22px;border:1px solid var(--gold2);overflow:hidden;background:#eee9df}
 .map-frame iframe{display:block;width:100%;height:100%;border:0}
@@ -53,7 +53,7 @@ button,input,textarea,select{font:inherit}button{cursor:pointer}.serif{font-fami
 .bottom-nav button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .bottom-nav button.active,.bottom-nav button:hover{color:white;background:var(--gold)}.bottom-nav button:hover{transform:scale(1.06)}
 .bottom-nav button:after{content:attr(data-label);position:absolute;right:53px;top:50%;transform:translate(5px,-50%);padding:7px 12px;background:#fffdf8;border:1px solid var(--gold2);border-radius:5px;color:#80643f;font:10px Montserrat,sans-serif;letter-spacing:1px;white-space:nowrap;opacity:0;pointer-events:none;transition:.25s}.bottom-nav button:hover:after{opacity:1;transform:translate(0,-50%)}
-@media(max-width:600px){.container{padding-right:52px;padding-left:0}.section{padding:65px 17px}.section-title{font-size:42px}.description{font-size:10px}.hero{min-height:90svh;background-attachment:scroll}.hero h1{font-size:clamp(38px,8vw,52px);line-height:1.03}.cover-card h1{font-size:clamp(34px,8vw,44px)}.person-frame{width:105px;height:140px}.person h3{font-size:clamp(17px,4.2vw,21px)}.person p{font-size:9px}.couple{gap:2px}.couple-and{font-size:32px}.quote-text{font-size:22px}.event-list{grid-template-columns:1fr}.event-card h3{font-size:30px}.gallery{grid-template-rows:155px 155px;gap:7px}.gallery-item{border-width:3px}.thanks-title{font-size:47px}.bottom-nav{right:9px;width:43px;padding:6px 0}.bottom-nav button{width:34px;min-width:34px;height:36px}.bottom-nav button svg{width:17px;height:17px}.bottom-nav button:after{right:46px}.controls{right:9px;top:9px}}
+@media(max-width:600px){.container{padding-right:52px;padding-left:0}.section{padding:65px 17px}.section-title{font-size:42px}.description{font-size:10px}.hero{min-height:90svh;background-attachment:scroll}.hero h1{font-size:clamp(38px,8vw,52px);line-height:1.03}.cover-card h1{font-size:clamp(34px,8vw,44px)}.person-frame{width:105px;height:140px}.person h3{font-size:clamp(17px,4.2vw,21px)}.person p{font-size:9px}.couple{gap:2px}.couple-and{font-size:32px}.quote-text{font-size:22px}.event-list{grid-template-columns:1fr}.event-card h3{font-size:30px}.thanks-title{font-size:47px}.bottom-nav{right:9px;width:43px;padding:6px 0}.bottom-nav button{width:34px;min-width:34px;height:36px}.bottom-nav button svg{width:17px;height:17px}.bottom-nav button:after{right:46px}.controls{right:9px;top:9px}}
 @media(min-width:601px) and (max-width:1100px){.container{padding-right:76px}.person h3{font-size:clamp(19px,2.4vw,24px)}.couple{gap:8px}.hero h1{font-size:clamp(44px,6.5vw,62px)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
@@ -580,15 +580,8 @@ section#acara { background: #f8f1ed; }
 .event-card:hover { box-shadow: 0 16px 35px #57233016; }
 .event-icon { color: #a98255; }
 
-/* Galeri */
-.gallery-section,
+/* RSVP */
 .rsvp-section { background: #f2e7e3; }
-.gallery-item {
-  background: #e7d5d0;
-  border-color: #fffaf6;
-  box-shadow: 0 7px 20px #57233012;
-}
-.gallery-item:hover img { transform: scale(1.045); }
 
 /* Peta dan formulir */
 .map-card {
@@ -682,8 +675,6 @@ footer {
   border-color: #d8c1b4;
   color: #702d3b;
 }
-.lightbox { background: #32141feF; }
-.lightbox-close { color: #fffaf6; }
 
 /* Animasi lembut saat elemen muncul dan saat kartu disentuh */
 .reveal { transition: opacity .9s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
@@ -799,14 +790,13 @@ body { color: var(--dark); background: #f4e9e6; }
 .profile, .map-section, .thanks-section { background: #fff8f4; }
 .quotes, .gift-section { background: linear-gradient(145deg, #ead6d3, #fff8f4 78%); }
 section#acara { background: #f1e2df; }
-.gallery-section, .rsvp-section { background: #ead8d5; }
+.rsvp-section { background: #ead8d5; }
 .event-card, .quote-card, .gift-card, .rsvp-form, .map-card, .guestbook-item {
   background: #fff9f5;
   border-color: #d2b5aa;
   box-shadow: 0 12px 32px #4b192812;
 }
 .event-card:before { border-color: #d5b99588; }
-.gallery-item { border-color: #fff9f5; background: #e3cbc6; }
 .map-card { background: #f8eeea; }
 .field input, .field select, .field textarea {
   border-color: #cdb0a9;
@@ -1335,41 +1325,6 @@ section#acara {
 .event-card h3 { font-size: 35px; }
 .event-card:hover { transform: translateY(-7px); }
 
-/* Galeri: bingkai foto seperti cetakan foto klasik. */
-.gallery-section {
-  background: linear-gradient(145deg, #ead8d4, #f6eae6 52%, #fff9f5);
-}
-.gallery {
-  gap: 13px;
-  max-width: 650px;
-  margin-top: 38px;
-}
-.gallery-item {
-  padding: 5px;
-  border: 1px solid #c7a184;
-  outline: 1px solid #fffaf5;
-  outline-offset: -8px;
-  background: linear-gradient(145deg, #fffaf5, #ead8d1);
-  box-shadow: 0 12px 28px #4d1b291c;
-  transition: transform .5s ease, box-shadow .5s ease;
-}
-.gallery-item::after {
-  content: "✿";
-  position: absolute;
-  right: 10px;
-  bottom: 4px;
-  color: #fff5e9;
-  opacity: .82;
-  font: 24px "Cormorant Garamond", serif;
-  text-shadow: 0 1px 7px #42162288;
-  pointer-events: none;
-}
-.gallery-item:hover {
-  transform: translateY(-5px) rotate(-.4deg);
-  box-shadow: 0 18px 36px #4d1b2928;
-}
-.gallery-item img { filter: saturate(.92) contrast(1.02); }
-
 /* Lokasi: peta menjadi bagian dari kartu undangan, tanpa menutupi peta. */
 .map-section {
   background: linear-gradient(145deg, #fffaf6, #f1e1dc 62%, #fffaf6);
@@ -1676,14 +1631,13 @@ footer::after {
   color: #682536;
 }
 
-/* Animasi masuk untuk kartu, galeri, dan elemen yang sudah memakai .reveal. */
+/* Animasi masuk untuk kartu dan elemen yang sudah memakai .reveal. */
 .reveal {
   transition: opacity .95s ease, transform .95s cubic-bezier(.2,.72,.2,1), filter .95s ease;
   filter: blur(2px);
 }
 .reveal.visible { filter: blur(0); }
 .event-card.reveal,
-.gallery-item.reveal,
 .gift-card.reveal,
 .map-card.reveal,
 .rsvp-form.reveal,
@@ -1699,8 +1653,6 @@ footer::after {
   .profile .person p { font-size: 9px; }
   .event-list { gap: 13px; }
   .event-card { padding: 30px 16px 27px; }
-  .gallery { gap: 9px; }
-  .gallery-item { padding: 4px; }
   .map-card { padding: 29px 15px; }
   .map-frame { height: 245px; }
   .rsvp-form { padding: 23px 17px; }
