@@ -39,15 +39,6 @@ window.WEDDING_DATA = {
   groomPhoto: "Pria.png",
 
   // ==========================================
-  // FOTO
-  // Masukkan URL atau lokasi file foto
-  // ==========================================
-  heroPhoto: "",
-  photo1: "",
-  photo2: "",
-  photo3: "",
-
-  // ==========================================
   // MUSIK
   // Format: MP3
   // Untuk mengganti lagu, ubah musicUrl saja
