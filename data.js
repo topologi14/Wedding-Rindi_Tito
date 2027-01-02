@@ -18,7 +18,7 @@ window.WEDDING_DATA = {
   displayDate: "Sabtu, 23 Januari 2027",
 
   // Tanggal khusus pada sampul sebelum undangan dibuka
-  coverDate: "Sabtu, 23 Januari 2027",
+  coverDate: "Sabtu, ? Januari 2027",
   dateISO: "2027-01-23T08:00:00+07:00",
 
   // ==========================================
