@@ -3,18 +3,22 @@ window.WEDDING_DATA = {
   // ==========================================
   // MEMPELAI
   // ==========================================
-  brideShort: "Rindi",
-  groomShort: "Tito",
+  brideShort: "Rindi Lestari",
+  groomShort: "Tito Rakhmad Timur",
   rsvpApi: "https://script.google.com/macros/s/AKfycby-oO06HplYc6M94K9TJRyvv4JkURnk4ztvyiGgfT3Wp4oxvq_GK4MxNgBI2h6pODtn/exec",
   brideName: "Rindi Lestari",
-  groomName: "Tito Rakhmad Timur, S. Hut",
+  groomName: "Tito Rakhmad Timur",
   brideParents: "Putri ke Dua dari Bapak Mat & Ibu Nursiah",
   groomParents: "Putra ke Empat dari Bapak Jumadi & Ibu Iriyanti",
 
   // ==========================================
   // TANGGAL
   // ==========================================
-  displayDate: "Sabtu, ? Januari 2027",
+  // Tanggal pada halaman utama setelah undangan dibuka
+  displayDate: "Sabtu, 23 Januari 2027",
+
+  // Tanggal khusus pada sampul sebelum undangan dibuka
+  coverDate: "Sabtu, 23 Januari 2027",
   dateISO: "2027-01-23T08:00:00+07:00",
 
   // ==========================================
@@ -37,6 +41,15 @@ window.WEDDING_DATA = {
   // FOTO PROFIL MEMPELAI
   bridePhoto: "Wanita.png",
   groomPhoto: "Pria.png",
+
+  // ==========================================
+  // FOTO
+  // Masukkan URL atau lokasi file foto
+  // ==========================================
+  heroPhoto: "",
+  photo1: "",
+  photo2: "",
+  photo3: "",
 
   // ==========================================
   // MUSIK
