@@ -3,11 +3,11 @@ window.WEDDING_DATA = {
   // ==========================================
   // MEMPELAI
   // ==========================================
-  brideShort: "Rindi Lestari",
-  groomShort: "Tito Rakhmad Timur",
+  brideShort: "Rindi",
+  groomShort: "Tito",
   rsvpApi: "https://script.google.com/macros/s/AKfycby-oO06HplYc6M94K9TJRyvv4JkURnk4ztvyiGgfT3Wp4oxvq_GK4MxNgBI2h6pODtn/exec",
   brideName: "Rindi Lestari",
-  groomName: "Tito Rakhmad Timur",
+  groomName: "Tito Rakhmad Timur, S. Hut",
   brideParents: "Putri ke Dua dari Bapak Mat & Ibu Nursiah",
   groomParents: "Putra ke Empat dari Bapak Jumadi & Ibu Iriyanti",
 
