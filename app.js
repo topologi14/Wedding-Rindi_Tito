@@ -62,7 +62,8 @@ function applyWeddingData() {
   setText("brideParents", WEDDING_DATA.brideParents);
   setText("groomParents", WEDDING_DATA.groomParents);
 
-  setText("coverDate", WEDDING_DATA.displayDate);
+  // Tanggal sampul dan halaman utama dikelola secara terpisah.
+  setText("coverDate", WEDDING_DATA.coverDate || WEDDING_DATA.displayDate);
   setText("heroDate", WEDDING_DATA.displayDate);
   ["akadDate", "akadTime", "akadPlace", "resepsiDate", "resepsiTime", "resepsiPlace"].forEach(id => setText(id, WEDDING_DATA[id]));
 
