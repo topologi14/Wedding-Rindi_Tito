@@ -47,12 +47,6 @@ function setProfilePhoto(imageId, initialId, photoSource, fallbackSource) {
   loadNextPhoto();
 }
 
-function setGalleryPhoto(index, src) {
-  if (!src) return;
-  const img = document.querySelectorAll(".gallery-item img")[index];
-  if (img) img.src = src;
-}
-
 function normalizeWhatsApp(number) {
   const digits = String(number || "").replace(/\D/g, "");
   if (!digits) return "";
@@ -100,14 +94,9 @@ function applyWeddingData() {
     setText("accountOwner2", "Atas nama: " + WEDDING_DATA.accountName2);
   }
 
-  // Foto profil mempelai memakai field khusus agar tidak tertukar dengan galeri.
+  // Foto profil mempelai memakai field khusus.
   setProfilePhoto("photoBride", "initial1", WEDDING_DATA.bridePhoto, "Wanita.png");
   setProfilePhoto("photoGroom", "initial2", WEDDING_DATA.groomPhoto, "Pria.png");
-
-  // Foto1, foto2, dan foto3 khusus untuk galeri Pengonang.
-  setGalleryPhoto(0, WEDDING_DATA.photo1);
-  setGalleryPhoto(1, WEDDING_DATA.photo2);
-  setGalleryPhoto(2, WEDDING_DATA.photo3);
 
   if (WEDDING_DATA.heroPhoto) {
     const hero = document.querySelector(".hero");
@@ -223,19 +212,9 @@ document.querySelectorAll(".bottom-nav button").forEach(btn => {
   });
 });
 
-document.querySelectorAll(".gallery-item img").forEach(img => {
-  img.addEventListener("click", () => {
-    $("lightboxImage").src = img.src;
-    $("lightbox").classList.add("show");
-  });
-});
 // ==================================================
-// 05D. GALERI FOTO DAN SALIN NOMOR REKENING
+// 05D. SALIN NOMOR REKENING
 // ==================================================
-function closeLightbox() {$("lightbox").classList.remove("show");}
-$("lightboxClose").addEventListener("click",closeLightbox);
-$("lightbox").addEventListener("click",e => {if(e.target === $("lightbox")) closeLightbox();});
-document.addEventListener("keydown",e => {if(e.key === "Escape") closeLightbox();});
 
 $("copyAccount").addEventListener("click", async () => {
   try {
